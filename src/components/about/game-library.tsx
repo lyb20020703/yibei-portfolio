@@ -6,39 +6,39 @@ import { useLanguage } from "@/context/language-context";
 const games = [
   {
     zh: "星露谷", en: "Stardew Valley", genre: "simulation", app: 413150,
-    description: { zh: "一款在耕种、探索与小镇生活中经营农场的模拟游戏。", en: "A farming sim about growing crops, exploring, and finding your place in a small town." }
+    description: { zh: "季节循环与多线成长构成扎实的经营节奏，村民关系让农场之外的日常也有了情感重量。", en: "Seasonal cycles and parallel progression create a satisfying management rhythm, while relationships give everyday life beyond the farm emotional weight." }
   },
   {
     zh: "胡闹厨房", en: "Overcooked!", genre: "coop", app: 448510,
-    description: { zh: "一款在手忙脚乱的厨房里协作烹饪的多人游戏。", en: "A co-op cooking game about teamwork in wonderfully chaotic kitchens." }
+    description: { zh: "用极简操作与不断变化的空间制造协作压力，分工、沟通与失误共同构成核心乐趣。", en: "Simple controls and shifting spaces create pressure to cooperate; dividing tasks, communicating, and making mistakes become the heart of the fun." }
   },
   {
     zh: "泰拉瑞亚", en: "Terraria", genre: "sandbox", app: 105600,
-    description: { zh: "一款自由挖掘、建造与战斗的 2D 沙盒冒险游戏。", en: "A 2D sandbox adventure about digging, building, and battling at your own pace." }
+    description: { zh: "探索、装备构筑与 Boss 挑战形成层层递进的成长循环，兼具沙盒自由度与明确的冒险目标。", en: "Exploration, equipment builds, and boss encounters form a layered progression loop, balancing sandbox freedom with clear adventure goals." }
   },
   {
     zh: "文明 VI", en: "Civilization VI", genre: "strategy", app: 289070,
-    description: { zh: "一款带领文明从远古走向未来的回合制策略游戏。", en: "A turn-based strategy game about guiding a civilization from antiquity into the future." }
+    description: { zh: "区域规划将地理条件转化为长期策略，多种胜利路径让每一次资源取舍都牵动全局。", en: "District planning turns geography into long-term strategy, while multiple victory paths make each resource trade-off matter across the empire." }
   },
   {
     zh: "王者荣耀", en: "Honor of Kings", genre: "competitive", app: null, cover: "/assets/profile/games/honor-poster.jpg",
-    description: { zh: "一款以英雄操作与团队配合为核心的 5V5 竞技游戏。", en: "A 5v5 competitive game built around hero mastery and team coordination." }
+    description: { zh: "英雄分工、技能反馈与地图资源形成紧凑的竞技节奏，个人操作与团队决策相互制约。", en: "Hero roles, ability feedback, and map resources create a tight competitive rhythm where individual execution and team decisions depend on one another." }
   },
   {
     zh: "和平精英", en: "Game for Peace", genre: "competitive", app: null, cover: "/assets/profile/games/peace-poster-v2.jpg",
-    description: { zh: "一款在搜集物资与战术协作中争取生存的射击游戏。", en: "A tactical shooter about scavenging supplies, coordinating with teammates, and surviving." }
+    description: { zh: "缩圈机制持续压缩决策空间，信息判断、路线选择与队伍协作共同塑造对局的紧张感。", en: "The shrinking play zone steadily compresses decision space, building tension through reading information, choosing routes, and coordinating a squad." }
   },
   {
     zh: "代号鸢", en: "Ashes of the Kingdom", genre: "narrative", app: null, cover: "/assets/profile/games/kite-poster.png",
-    description: { zh: "一款在乱世中展开情报探索与人物羁绊的剧情卡牌游戏。", en: "A story-driven card game about gathering intelligence and forging bonds in a turbulent era." }
+    description: { zh: "以人物塑造与 Live2D 演出建立情感连接，将乱世叙事、角色关系与卡牌养成结合。", en: "Character writing and Live2D performances build emotional connections, bringing together historical drama, relationships, and card progression." }
   },
   {
     zh: "桃源深处有人家", en: "Return to the Countryside", genre: "simulation", app: null, cover: "/assets/profile/games/taoyuan-poster.jpg",
-    description: { zh: "一款在青绿山水间耕种、营造与生活的田园经营游戏。", en: "A pastoral management game about farming, building, and living among misty green mountains." }
+    description: { zh: "青绿山水美术与低压经营节奏相互呼应，通过生产、营造与人物故事构建田园生活感。", en: "Blue-green landscape art complements a low-pressure management rhythm, with production, building, and character stories creating a sense of pastoral life." }
   },
   {
     zh: "Spiritfarer", en: "Spiritfarer", genre: "simulation", app: 972660,
-    description: { zh: "一款关于死亡的休闲管理游戏。", en: "A cozy management game about dying." }
+    description: { zh: "将照料与告别融入经营循环，让资源管理承载情感叙事；手绘美术与细腻动作赋予角色温度。", en: "Care and farewell are woven into the management loop, making resource management carry emotional storytelling; hand-drawn art and expressive animation give the characters warmth." }
   }
 ];
 
