@@ -4,14 +4,38 @@ import { useState } from "react";
 import { useLanguage } from "@/context/language-context";
 
 const games = [
-  { zh: "星露谷", en: "Stardew Valley", genre: "simulation", app: 413150 },
-  { zh: "胡闹厨房", en: "Overcooked!", genre: "coop", app: 448510 },
-  { zh: "泰拉瑞亚", en: "Terraria", genre: "sandbox", app: 105600 },
-  { zh: "文明 VI", en: "Civilization VI", genre: "strategy", app: 289070 },
-  { zh: "王者荣耀", en: "Honor of Kings", genre: "competitive", app: null, cover: "/assets/profile/games/honor-poster.jpg" },
-  { zh: "和平精英", en: "Game for Peace", genre: "competitive", app: null, cover: "/assets/profile/games/peace-poster-v2.jpg" },
-  { zh: "代号鸢", en: "Ashes of the Kingdom", genre: "narrative", app: null, cover: "/assets/profile/games/kite-poster.png" },
-  { zh: "桃源深处有人家", en: "Return to the Countryside", genre: "simulation", app: null, cover: "/assets/profile/games/taoyuan-poster.jpg" },
+  {
+    zh: "星露谷", en: "Stardew Valley", genre: "simulation", app: 413150,
+    description: { zh: "一款在耕种、探索与小镇生活中经营农场的模拟游戏。", en: "A farming sim about growing crops, exploring, and finding your place in a small town." }
+  },
+  {
+    zh: "胡闹厨房", en: "Overcooked!", genre: "coop", app: 448510,
+    description: { zh: "一款在手忙脚乱的厨房里协作烹饪的多人游戏。", en: "A co-op cooking game about teamwork in wonderfully chaotic kitchens." }
+  },
+  {
+    zh: "泰拉瑞亚", en: "Terraria", genre: "sandbox", app: 105600,
+    description: { zh: "一款自由挖掘、建造与战斗的 2D 沙盒冒险游戏。", en: "A 2D sandbox adventure about digging, building, and battling at your own pace." }
+  },
+  {
+    zh: "文明 VI", en: "Civilization VI", genre: "strategy", app: 289070,
+    description: { zh: "一款带领文明从远古走向未来的回合制策略游戏。", en: "A turn-based strategy game about guiding a civilization from antiquity into the future." }
+  },
+  {
+    zh: "王者荣耀", en: "Honor of Kings", genre: "competitive", app: null, cover: "/assets/profile/games/honor-poster.jpg",
+    description: { zh: "一款以英雄操作与团队配合为核心的 5V5 竞技游戏。", en: "A 5v5 competitive game built around hero mastery and team coordination." }
+  },
+  {
+    zh: "和平精英", en: "Game for Peace", genre: "competitive", app: null, cover: "/assets/profile/games/peace-poster-v2.jpg",
+    description: { zh: "一款在搜集物资与战术协作中争取生存的射击游戏。", en: "A tactical shooter about scavenging supplies, coordinating with teammates, and surviving." }
+  },
+  {
+    zh: "代号鸢", en: "Ashes of the Kingdom", genre: "narrative", app: null, cover: "/assets/profile/games/kite-poster.png",
+    description: { zh: "一款在乱世中展开情报探索与人物羁绊的剧情卡牌游戏。", en: "A story-driven card game about gathering intelligence and forging bonds in a turbulent era." }
+  },
+  {
+    zh: "桃源深处有人家", en: "Return to the Countryside", genre: "simulation", app: null, cover: "/assets/profile/games/taoyuan-poster.jpg",
+    description: { zh: "一款在青绿山水间耕种、营造与生活的田园经营游戏。", en: "A pastoral management game about farming, building, and living among misty green mountains." }
+  },
   {
     zh: "Spiritfarer", en: "Spiritfarer", genre: "simulation", app: 972660,
     description: { zh: "一款关于死亡的休闲管理游戏。", en: "A cozy management game about dying." }
