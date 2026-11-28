@@ -11,7 +11,11 @@ const games = [
   { zh: "王者荣耀", en: "Honor of Kings", genre: "competitive", app: null, cover: "/assets/profile/games/honor-poster.jpg" },
   { zh: "和平精英", en: "Game for Peace", genre: "competitive", app: null, cover: "/assets/profile/games/peace-poster-v2.jpg" },
   { zh: "代号鸢", en: "Ashes of the Kingdom", genre: "narrative", app: null, cover: "/assets/profile/games/kite-poster.png" },
-  { zh: "桃源深处有人家", en: "Return to the Countryside", genre: "simulation", app: null, cover: "/assets/profile/games/taoyuan-poster.jpg" }
+  { zh: "桃源深处有人家", en: "Return to the Countryside", genre: "simulation", app: null, cover: "/assets/profile/games/taoyuan-poster.jpg" },
+  {
+    zh: "Spiritfarer", en: "Spiritfarer", genre: "simulation", app: 972660,
+    description: { zh: "一款关于死亡的休闲管理游戏。", en: "A cozy management game about dying." }
+  }
 ];
 
 const genres = [
@@ -74,6 +78,7 @@ export function GameLibrary() {
               )}
             </div>
             <h3 className="mt-3 text-sm font-medium text-white/85">{game[locale]}</h3>
+            {game.description && <p className="mt-1 text-xs leading-6 text-white/45">{game.description[locale]}</p>}
           </li>
         ))}
       </ul>
