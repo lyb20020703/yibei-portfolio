@@ -180,7 +180,7 @@ export type TraitLink = {
 export type Trait = {
   title: LocalizedText;
   detail: LocalizedText;
-  art: "creator" | "ai" | "games" | "internet" | "design";
+  art: "creator" | "ai" | "games" | "design";
   tags: LocalizedText[];
   links?: TraitLink[];
   jump?: { id: string; label: LocalizedText };
@@ -246,15 +246,6 @@ export const traits: Trait[] = [
       { zh: "也做桌游", en: "Makes tabletop games" }
     ],
     jump: { id: "game-library", label: { zh: "查看我的游戏旅程", en: "Explore my gaming journey" } }
-  },
-  {
-    title: { zh: "互联网原住民", en: "Internet native" },
-    detail: { zh: "热爱创作与互联网文化", en: "Into making things and internet culture" },
-    art: "internet",
-    tags: [
-      { zh: "热爱创作", en: "Loves making things" },
-      { zh: "混迹互联网文化", en: "Into internet culture" }
-    ]
   }
 ];
 

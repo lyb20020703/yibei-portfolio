@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 // Line illustrations for the About traits. Every shape draws itself in
 // when the row scrolls into view; a few small parts keep moving after.
 
-export type TraitArtKind = "creator" | "ai" | "games" | "internet" | "design";
+export type TraitArtKind = "creator" | "ai" | "games" | "design";
 
 const GLOW = "#82d9ff";
 const PEACH = "#ffb899";
@@ -235,54 +235,6 @@ function Games() {
   );
 }
 
-function Internet() {
-  return (
-    <>
-      {/* browser */}
-      <R x={40} y={34} width={200} height={144} rx={14} fill="rgba(255,255,255,0.025)" i={0} />
-      <P d="M40 58 L240 58" stroke={FAINT} i={1} />
-      <Dot cx={54} cy={46} r={3} fill="rgba(255,255,255,0.35)" i={0} />
-      <Dot cx={66} cy={46} r={3} fill="rgba(255,255,255,0.35)" i={1} />
-      <R x={84} y={41} width={120} height={10} rx={5} stroke={FAINT} w={1.2} i={1} />
-      <R x={56} y={72} width={74} height={56} rx={8} stroke={GLOW} fill="rgba(130,217,255,0.06)" i={2} />
-      <Ring cx={78} cy={92} r={7} stroke={GLOW} i={3} />
-      <P d="M62 120 L84 104 L98 114 L124 96" stroke={GLOW} w={1.4} i={3} />
-      <P d="M142 78 L222 78" i={2} />
-      <P d="M142 92 L206 92" stroke={FAINT} i={3} />
-      <P d="M142 106 L214 106" stroke={FAINT} i={3} />
-      <P d="M56 146 L120 146 M56 160 L96 160" stroke={FAINT} i={4} />
-      {/* globe */}
-      <Float y={4} duration={5} delay={0.5}>
-        <Ring cx={276} cy={50} r={20} stroke={GLOW} fill="rgba(130,217,255,0.06)" i={2} />
-        <P d="M256 50 L296 50 M276 30 C266 40 266 60 276 70 M276 30 C286 40 286 60 276 70" stroke={GLOW} w={1.2} i={3} />
-      </Float>
-      {/* chat bubbles */}
-      <Float y={6} duration={3.8}>
-        <P
-          d="M214 120 L276 120 C286 120 292 126 292 136 C292 146 286 152 276 152 L232 152 L218 162 L220 151 C210 149 204 144 204 136 C204 126 208 120 214 120 Z"
-          stroke={PEACH}
-          fill="rgba(255,184,153,0.1)"
-          i={3}
-        />
-        <Dot cx={234} cy={136} r={3} fill={PEACH} i={4} />
-        <Dot cx={248} cy={136} r={3} fill={PEACH} i={5} />
-        <Dot cx={262} cy={136} r={3} fill={PEACH} i={6} />
-      </Float>
-      <Float y={5} duration={4.4} delay={0.8}>
-        <P
-          d="M38 196 L84 196 C92 196 98 202 98 210 C98 218 92 224 84 224 L50 224 L36 232 L38 222 C30 220 26 216 26 210 C26 202 30 196 38 196 Z"
-          fill="rgba(255,255,255,0.03)"
-          i={4}
-        />
-        <P d="M62 216 C56 212 54 209 56 206 C58 203 61 204 62 206 C63 204 66 203 68 206 C70 209 68 212 62 216 Z" stroke={PEACH} w={1.3} i={5} />
-      </Float>
-      {/* cursor */}
-      <P d="M168 150 L168 182 L176 174 L182 188 L188 185 L182 172 L193 171 Z" fill="rgba(5,5,5,0.9)" stroke="white" w={1.4} i={5} />
-      <Sparkle cx={140} cy={210} r={7} />
-    </>
-  );
-}
-
 function Design() {
   return (
     <>
@@ -324,7 +276,6 @@ const arts: Record<TraitArtKind, () => JSX.Element> = {
   creator: Creator,
   ai: Ai,
   games: Games,
-  internet: Internet,
   design: Design
 };
 
