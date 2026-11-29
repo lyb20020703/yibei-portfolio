@@ -63,41 +63,34 @@ export function AboutView() {
           </motion.p>
         </header>
 
-        <motion.div variants={grid} initial="hidden" animate="show" className="about-trait-grid grid gap-3" onMouseLeave={() => setActiveTrait(null)}>
-          {[0, 1].map((row) => (
-          <div key={row} className="about-trait-row grid gap-3" style={{ "--active-column": activeTrait !== null && Math.floor(activeTrait / 3) === row ? activeTrait % 3 : -1 } as React.CSSProperties}>
-          {traits.slice(row * 3, row * 3 + 3).map((trait, offset) => {
-            const index = row * 3 + offset;
-            return (
+        <motion.div variants={grid} initial="hidden" animate="show" className="about-interests border-t border-white/15" onMouseLeave={() => setActiveTrait(null)}>
+          {traits.map((trait, index) => (
             <motion.div
               key={trait.title.en}
               variants={item}
-              layout
               onMouseEnter={() => setActiveTrait(index)}
               onFocusCapture={() => setActiveTrait(index)}
               onClick={() => setActiveTrait(index)}
               tabIndex={0}
-              transition={{ type: "spring", stiffness: 320, damping: 26 }}
+              transition={{ duration: 0.35 }}
               className={cn(
-                "about-trait group relative overflow-hidden rounded-[16px] border border-white/10 bg-white/[0.03] p-6",
-                trait.links && "about-trait-links sm:p-7",
-                activeTrait === index && "about-trait-active"
+                "about-interest group relative border-b border-white/15 px-2 py-7 sm:px-5 sm:py-8",
+                activeTrait === index && "about-interest-active"
               )}
               data-variant={index}
             >
-              {!trait.links && (
-                <span className="about-trait-art" aria-hidden="true">
+              <div className="relative grid items-center gap-4 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.25fr)_64px] sm:gap-8">
+                <p className="about-interest-title text-xl font-medium text-white sm:text-2xl">{t(trait.title)}</p>
+                <p className="about-interest-detail max-w-xl text-sm leading-6 text-white/52">{t(trait.detail)}</p>
+                <span className="about-interest-mark hidden sm:grid" aria-hidden="true">
                   {trait.image ? (
-                    // The visual slot stays optional until personal imagery is supplied.
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={trait.image} alt="" className="h-full w-full object-cover" />
                   ) : <span className="about-trait-symbol" />}
                 </span>
-              )}
-              <p className="about-trait-title relative text-lg font-medium text-white">{t(trait.title)}</p>
-              <p className="about-trait-detail relative mt-2 max-w-xl text-sm leading-6 text-white/50">{activeTrait === index ? t(trait.detail) : null}</p>
+              </div>
               {trait.title.en === "Loves games" && (
-                <a href="#game-library" aria-label={t(trait.title)} className="focus-ring absolute inset-0 rounded-[16px]"
+                <a href="#game-library" aria-label={t(trait.title)} className="focus-ring absolute inset-0"
                   onClick={(event) => {
                     event.preventDefault();
                     document.getElementById("game-library")?.scrollIntoView({
@@ -108,7 +101,7 @@ export function AboutView() {
                   }} />
               )}
               {trait.links && activeTrait === index && (
-                <div className="relative mt-5 grid gap-2 sm:grid-cols-3">
+                <div className="relative mt-6 grid gap-2 sm:grid-cols-3">
                   {trait.links.map((link) => (
                     <a
                       key={link.href}
@@ -132,8 +125,6 @@ export function AboutView() {
                 </div>
               )}
             </motion.div>
-          ); })}
-          </div>
           ))}
         </motion.div>
 
