@@ -224,6 +224,10 @@ export const traits: Trait[] = [
   {
     title: { zh: "设计出身", en: "Trained in design" },
     detail: { zh: "视觉传达到工业设计工程", en: "Visual communication, then design engineering" }
+  },
+  {
+    title: { zh: "热爱同人文化", en: "Fan culture enthusiast" },
+    detail: { zh: "喜欢创作、交流，也喜欢看大家如何把热爱变成作品。", en: "I enjoy creating, sharing, and seeing how people turn what they love into something new." }
   }
 ];
 

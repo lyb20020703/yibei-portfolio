@@ -218,3 +218,37 @@ a {
   .about-trait, .about-trait-art, .about-trait-title, .about-trait-detail,
   .about-game-cover, .about-game-cover img { transition-duration: 0.01ms; }
 }
+
+/* Three stable tracks per row: only width is redistributed on interaction. */
+.about-trait-row { grid-template-columns: minmax(0, 1fr); }
+.about-trait-row .about-trait {
+  height: 246px;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  transform: none !important;
+}
+.about-trait-row .about-trait-active { grid-column: auto; min-height: 0; }
+.about-trait-row .about-trait:not(.about-trait-active) { transform: none; }
+.about-trait-row .about-trait-detail:empty { display: none; }
+.about-trait-row .about-trait-links .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.about-trait-row .about-trait-art { width: 70px; height: 70px; }
+.about-trait-row .about-trait:not(.about-trait-links) .about-trait-title,
+.about-trait-row .about-trait:not(.about-trait-links) .about-trait-detail { max-width: calc(100% - 78px); }
+.about-trait-row .about-trait-active .about-trait-detail { max-width: 100%; }
+.about-trait-row .about-trait[data-variant="5"] { --trait-paper: #a59e8d; --trait-ink: #2c2d2b; }
+.about-trait-row .about-trait[data-variant="5"].about-trait-active { background: #272722; border-color: #858172; }
+.about-trait-row .about-trait[data-variant="5"] .about-trait-symbol { border-radius: 50% 50% 8% 50%; transform: rotate(-30deg); }
+@media (min-width: 1024px) {
+  .about-trait-row { grid-template-columns: repeat(3, minmax(0, 1fr)); transition: grid-template-columns 440ms cubic-bezier(.2,.8,.2,1); }
+  .about-trait-row:has(> .about-trait:nth-child(1).about-trait-active) { grid-template-columns: minmax(0, 1.55fr) repeat(2, minmax(0, .725fr)); }
+  .about-trait-row:has(> .about-trait:nth-child(2).about-trait-active) { grid-template-columns: minmax(0, .725fr) minmax(0, 1.55fr) minmax(0, .725fr); }
+  .about-trait-row:has(> .about-trait:nth-child(3).about-trait-active) { grid-template-columns: repeat(2, minmax(0, .725fr)) minmax(0, 1.55fr); }
+}
+@media (max-width: 1023px) {
+  .about-trait-row .about-trait { height: 150px; }
+  .about-trait-row .about-trait-active { height: 246px; }
+  .about-trait-row .about-trait-links .grid { grid-template-columns: 1fr; gap: 4px; }
+  .about-trait-row .about-trait-links .grid a { padding-top: 5px; padding-bottom: 5px; }
+}
+@media (prefers-reduced-motion: reduce) { .about-trait-row { transition: none; } }

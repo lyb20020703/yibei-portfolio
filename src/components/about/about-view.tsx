@@ -63,8 +63,12 @@ export function AboutView() {
           </motion.p>
         </header>
 
-        <motion.div variants={grid} initial="hidden" animate="show" className="about-trait-grid grid gap-3 sm:grid-cols-2 lg:grid-cols-3" onMouseLeave={() => setActiveTrait(null)}>
-          {traits.map((trait, index) => (
+        <motion.div variants={grid} initial="hidden" animate="show" className="about-trait-grid grid gap-3" onMouseLeave={() => setActiveTrait(null)}>
+          {[0, 1].map((row) => (
+          <div key={row} className="about-trait-row grid gap-3" style={{ "--active-column": activeTrait !== null && Math.floor(activeTrait / 3) === row ? activeTrait % 3 : -1 } as React.CSSProperties}>
+          {traits.slice(row * 3, row * 3 + 3).map((trait, offset) => {
+            const index = row * 3 + offset;
+            return (
             <motion.div
               key={trait.title.en}
               variants={item}
@@ -72,6 +76,7 @@ export function AboutView() {
               onMouseEnter={() => setActiveTrait(index)}
               onFocusCapture={() => setActiveTrait(index)}
               onClick={() => setActiveTrait(index)}
+              tabIndex={0}
               transition={{ type: "spring", stiffness: 320, damping: 26 }}
               className={cn(
                 "about-trait group relative overflow-hidden rounded-[16px] border border-white/10 bg-white/[0.03] p-6",
@@ -90,7 +95,7 @@ export function AboutView() {
                 </span>
               )}
               <p className="about-trait-title relative text-lg font-medium text-white">{t(trait.title)}</p>
-              <p className="about-trait-detail relative mt-2 max-w-xl text-sm leading-6 text-white/50">{t(trait.detail)}</p>
+              <p className="about-trait-detail relative mt-2 max-w-xl text-sm leading-6 text-white/50">{activeTrait === index ? t(trait.detail) : null}</p>
               {trait.title.en === "Loves games" && (
                 <a href="#game-library" aria-label={t(trait.title)} className="focus-ring absolute inset-0 rounded-[16px]"
                   onClick={(event) => {
@@ -127,6 +132,8 @@ export function AboutView() {
                 </div>
               )}
             </motion.div>
+          ); })}
+          </div>
           ))}
         </motion.div>
 
