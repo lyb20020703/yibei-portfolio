@@ -180,14 +180,22 @@ export type TraitLink = {
 export type Trait = {
   title: LocalizedText;
   detail: LocalizedText;
+  art: "creator" | "ai" | "games" | "internet" | "design";
+  tags: LocalizedText[];
   links?: TraitLink[];
-  image?: string;
+  jump?: { id: string; label: LocalizedText };
 };
 
 export const traits: Trait[] = [
   {
     title: { zh: "设计出身", en: "Trained in design" },
-    detail: { zh: "视觉传达到工业设计工程", en: "Visual communication, then design engineering" }
+    detail: { zh: "视觉传达到工业设计工程", en: "Visual communication, then design engineering" },
+    art: "design",
+    tags: [
+      { zh: "视觉传达", en: "Visual communication" },
+      { zh: "工业设计工程", en: "Design engineering" }
+    ],
+    jump: { id: "education", label: { zh: "查看教育背景", en: "See my education" } }
   },
   {
     title: { zh: "小红书创作者", en: "Xiaohongshu creator" },
@@ -195,6 +203,12 @@ export const traits: Trait[] = [
       zh: "从 0 到 1 运营 3 个账号，品牌号 20 天粉丝增长 4000+，视频笔记累计播放 150 万+。",
       en: "Built 3 accounts from scratch: the brand account gained 4,000+ followers in 20 days, and my videos have 1.5M+ views."
     },
+    art: "creator",
+    tags: [
+      { zh: "从 0 到 1 运营 3 个账号", en: "3 accounts built from scratch" },
+      { zh: "品牌号 20 天涨粉 4000+", en: "Brand account +4,000 followers in 20 days" },
+      { zh: "视频笔记播放 150 万+", en: "1.5M+ video views" }
+    ],
     links: [
       {
         name: "幻想型碳水",
@@ -215,15 +229,32 @@ export const traits: Trait[] = [
   },
   {
     title: { zh: "深度使用 AI", en: "Uses AI every day" },
-    detail: { zh: "Codex、Claude Code、ComfyUI", en: "Codex, Claude Code, ComfyUI" }
+    detail: { zh: "Codex、Claude Code、ComfyUI", en: "Codex, Claude Code, ComfyUI" },
+    art: "ai",
+    tags: [
+      { zh: "Codex", en: "Codex" },
+      { zh: "Claude Code", en: "Claude Code" },
+      { zh: "ComfyUI", en: "ComfyUI" }
+    ]
   },
   {
     title: { zh: "热爱游戏", en: "Loves games" },
-    detail: { zh: "查看我的游戏旅程", en: "Explore my gaming journey" }
+    detail: { zh: "也做游戏和桌游", en: "Makes them too, digital and tabletop" },
+    art: "games",
+    tags: [
+      { zh: "也做电子游戏", en: "Makes video games" },
+      { zh: "也做桌游", en: "Makes tabletop games" }
+    ],
+    jump: { id: "game-library", label: { zh: "查看我的游戏旅程", en: "Explore my gaming journey" } }
   },
   {
     title: { zh: "互联网原住民", en: "Internet native" },
-    detail: { zh: "热爱创作与互联网文化", en: "Into making things and internet culture" }
+    detail: { zh: "热爱创作与互联网文化", en: "Into making things and internet culture" },
+    art: "internet",
+    tags: [
+      { zh: "热爱创作", en: "Loves making things" },
+      { zh: "混迹互联网文化", en: "Into internet culture" }
+    ]
   }
 ];
 

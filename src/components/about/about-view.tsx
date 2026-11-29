@@ -1,13 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState } from "react";
 import { courses, education, honors, languages, traits } from "@/data/profile";
 import { siteCopy } from "@/data/site";
 import { useLanguage } from "@/context/language-context";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 import { GameLibrary } from "@/components/about/game-library";
+import { TraitArt } from "@/components/about/trait-art";
 
 const copy = {
   kicker: { zh: "About", en: "About" },
@@ -40,7 +40,6 @@ function jumpToSection(event: React.MouseEvent<HTMLAnchorElement>, id: string) {
 
 export function AboutView() {
   const { t } = useLanguage();
-  const [activeTrait, setActiveTrait] = useState<number | null>(null);
 
   return (
     <div className="px-4 pb-24 sm:px-6 lg:px-8">
@@ -72,68 +71,99 @@ export function AboutView() {
           </motion.p>
         </header>
 
-        <motion.div variants={grid} initial="hidden" animate="show" className="about-interests border-t border-white/15" onMouseLeave={() => setActiveTrait(null)}>
+        <ol className="border-t border-white/[0.08]">
           {traits.map((trait, index) => (
-            <motion.div
+            <li
               key={trait.title.en}
-              variants={item}
-              onMouseEnter={() => setActiveTrait(index)}
-              onFocusCapture={() => setActiveTrait(index)}
-              onClick={() => setActiveTrait(index)}
-              tabIndex={0}
-              transition={{ duration: 0.35 }}
-              className={cn(
-                "about-interest group relative border-b border-white/15 px-2 py-7 sm:px-5 sm:py-8",
-                (trait.title.en === "Loves games" || trait.title.en === "Trained in design") && "cursor-pointer",
-                activeTrait === index && "about-interest-active"
-              )}
-              data-variant={index}
+              className="grid items-center gap-8 border-b border-white/[0.08] py-12 sm:py-16 lg:grid-cols-2 lg:gap-20"
             >
-              <div className="relative grid items-center gap-4 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.25fr)_64px] sm:gap-8">
-                <p className="about-interest-title text-xl font-medium text-white sm:text-2xl">{t(trait.title)}</p>
-                <p className="about-interest-detail max-w-xl text-sm leading-6 text-white/52">{t(trait.detail)}</p>
-                <span className="about-interest-mark hidden sm:grid" aria-hidden="true">
-                  {trait.image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={trait.image} alt="" className="h-full w-full object-cover" />
-                  ) : <span className="about-trait-symbol" />}
-                </span>
-              </div>
-              {(trait.title.en === "Loves games" || trait.title.en === "Trained in design") && (
-                <a
-                  href={trait.title.en === "Loves games" ? "#game-library" : "#education"}
-                  aria-label={t(trait.title)}
-                  className="focus-ring absolute inset-0"
-                  onClick={(event) => jumpToSection(event, trait.title.en === "Loves games" ? "game-library" : "education")}
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                className={cn(
+                  "group relative overflow-hidden rounded-[24px] border border-white/10 bg-white/[0.02]",
+                  index % 2 === 1 && "lg:order-2"
+                )}
+              >
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 opacity-60 [background-image:radial-gradient(rgba(255,255,255,0.09)_1px,transparent_1px)] [background-size:18px_18px] [mask-image:radial-gradient(circle_at_center,black,transparent_75%)]"
                 />
-              )}
-              {trait.links && activeTrait === index && (
-                <div className="relative mt-6 grid gap-2 sm:grid-cols-3">
-                  {trait.links.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="focus-ring group/link flex items-center justify-between gap-3 rounded-[12px] border border-white/10 bg-black/20 px-4 py-3 transition-colors hover:border-white/26 hover:bg-white/[0.05]"
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "pointer-events-none absolute h-48 w-48 rounded-full blur-3xl transition-opacity duration-700 group-hover:opacity-100",
+                    index % 2 === 0 ? "-left-10 -top-10 bg-glow/10" : "-bottom-10 -right-10 bg-[#ffb899]/10",
+                    "opacity-60"
+                  )}
+                />
+                <TraitArt kind={trait.art} className="relative mx-auto block aspect-[4/3] w-full max-w-[520px] p-4 sm:p-8" />
+              </motion.div>
+
+              <motion.div
+                variants={grid}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, amount: 0.4 }}
+                className={cn(index % 2 === 1 && "lg:order-1")}
+              >
+                <motion.p variants={item} className="text-sm tabular-nums text-white/32">
+                  {String(index + 1).padStart(2, "0")}
+                </motion.p>
+                <motion.h2 variants={item} className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+                  {t(trait.title)}
+                </motion.h2>
+                <motion.ul variants={item} className="mt-6 flex flex-wrap gap-2">
+                  {trait.tags.map((tag) => (
+                    <li
+                      key={tag.en}
+                      className="rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-sm text-white/72"
                     >
-                      <span className="min-w-0">
-                        <span className="block truncate text-sm text-white/88">{link.name}</span>
-                        <span className="mt-0.5 block text-xs text-white/44">{t(link.kind)}</span>
-                      </span>
-                      <span
-                        aria-hidden="true"
-                        className="shrink-0 text-white/40 transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 group-hover/link:text-white"
-                      >
-                        ↗
-                      </span>
-                    </a>
+                      {t(tag)}
+                    </li>
                   ))}
-                </div>
-              )}
-            </motion.div>
+                </motion.ul>
+                {trait.jump && (
+                  <motion.a
+                    variants={item}
+                    href={`#${trait.jump.id}`}
+                    onClick={(event) => jumpToSection(event, trait.jump!.id)}
+                    className="focus-ring group/jump mt-6 inline-flex items-center gap-2 text-sm text-white/60 transition-colors hover:text-white"
+                  >
+                    {t(trait.jump.label)}
+                    <span aria-hidden="true" className="transition-transform duration-300 group-hover/jump:translate-y-0.5">↓</span>
+                  </motion.a>
+                )}
+                {trait.links && (
+                  <motion.div variants={item} className="mt-6 grid gap-2 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+                    {trait.links.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="focus-ring group/link flex items-center justify-between gap-3 rounded-[12px] border border-white/10 bg-black/20 px-4 py-3 transition-colors hover:border-white/26 hover:bg-white/[0.05]"
+                      >
+                        <span className="min-w-0">
+                          <span className="block truncate text-sm text-white/88">{link.name}</span>
+                          <span className="mt-0.5 block text-xs text-white/44">{t(link.kind)}</span>
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="shrink-0 text-white/40 transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 group-hover/link:text-white"
+                        >
+                          ↗
+                        </span>
+                      </a>
+                    ))}
+                  </motion.div>
+                )}
+              </motion.div>
+            </li>
           ))}
-        </motion.div>
+        </ol>
 
         <div className="mt-28 grid gap-16 lg:grid-cols-2 lg:gap-20">
           <Reveal>
