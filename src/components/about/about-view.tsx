@@ -62,20 +62,29 @@ export function AboutView() {
         </header>
 
         <motion.div variants={grid} initial="hidden" animate="show" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {traits.map((trait) => (
+          {traits.map((trait, index) => (
             <motion.div
               key={trait.title.en}
               variants={item}
               whileHover={trait.links ? undefined : { y: -4 }}
               transition={{ type: "spring", stiffness: 320, damping: 26 }}
               className={cn(
-                "group relative overflow-hidden rounded-[16px] border border-white/10 bg-white/[0.03] p-6",
-                trait.links && "sm:col-span-2 sm:p-7"
+                "about-trait group relative overflow-hidden rounded-[16px] border border-white/10 bg-white/[0.03] p-6",
+                trait.links && "about-trait-links sm:col-span-2 sm:p-7"
               )}
+              data-variant={index}
             >
-              <span className="pointer-events-none absolute -right-16 -top-16 h-36 w-36 rounded-full bg-glow/0 blur-2xl transition-colors duration-500 group-hover:bg-glow/12" />
-              <p className="relative text-lg font-medium text-white">{t(trait.title)}</p>
-              <p className="relative mt-2 max-w-xl text-sm leading-6 text-white/50">{t(trait.detail)}</p>
+              {!trait.links && (
+                <span className="about-trait-art" aria-hidden="true">
+                  {trait.image ? (
+                    // The visual slot stays optional until personal imagery is supplied.
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={trait.image} alt="" className="h-full w-full object-cover" />
+                  ) : <span className="about-trait-symbol" />}
+                </span>
+              )}
+              <p className="about-trait-title relative text-lg font-medium text-white">{t(trait.title)}</p>
+              <p className="about-trait-detail relative mt-2 max-w-xl text-sm leading-6 text-white/50">{t(trait.detail)}</p>
               {trait.title.en === "Loves games" && (
                 <a href="#game-library" aria-label={t(trait.title)} className="focus-ring absolute inset-0 rounded-[16px]"
                   onClick={(event) => {

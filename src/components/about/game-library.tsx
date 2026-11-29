@@ -87,8 +87,8 @@ export function GameLibrary() {
       <ul className="mt-8 grid gap-x-5 gap-y-8"
         style={{ gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${cardSize}px), 1fr))` }}>
         {visible.map((game) => (
-          <li key={game.en} className="group min-w-0">
-            <div className="relative aspect-[2/3] overflow-hidden rounded-lg border border-white/10 bg-white/[0.04] transition-transform duration-300 group-hover:-translate-y-1">
+          <li key={game.en} className="about-game group min-w-0">
+            <div className="about-game-cover relative aspect-[2/3] overflow-hidden rounded-lg border border-white/10 bg-white/[0.04] transition-transform duration-300 group-hover:-translate-y-1">
               <div className="absolute inset-0 flex flex-col justify-end p-5">
                 <span className="text-xs uppercase text-glow/70">{genres.find((entry) => entry.id === game.genre)?.[locale]}</span>
                 <span className="mt-3 text-xl font-medium leading-relaxed text-white">{game[locale]}</span>

@@ -181,6 +181,7 @@ export type Trait = {
   title: LocalizedText;
   detail: LocalizedText;
   links?: TraitLink[];
+  image?: string;
 };
 
 export const traits: Trait[] = [
