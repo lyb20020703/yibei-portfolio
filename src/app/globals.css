@@ -133,6 +133,31 @@ a {
   min-height: 184px;
   transition: background-color 350ms ease, border-color 350ms ease, box-shadow 350ms ease;
 }
+.about-trait-grid { align-items: start; }
+@media (min-width: 640px) {
+  .about-trait-grid .about-trait-active { grid-column: span 2; min-height: 240px; }
+}
+.about-trait-grid .about-trait:not(.about-trait-active) { transform: scale(.985); }
+.about-trait-grid .about-trait-active { z-index: 1; border-color: rgba(143, 198, 203, .42); background: #142025; box-shadow: 0 20px 48px rgba(0,0,0,.3); }
+.about-trait-grid .about-trait-active .about-trait-title { color: #f4f8f7; }
+.about-trait-grid .about-trait-active .about-trait-detail { color: #b4c9c9; max-width: 100%; }
+.about-trait-grid .about-trait-active .about-trait-art { transform: rotate(-5deg) scale(1.09); }
+.about-trait-grid .about-trait[data-variant="1"] { --trait-paper: #83afb0; --trait-ink: #16373a; }
+.about-trait-grid .about-trait[data-variant="2"] { --trait-paper: #b89b78; --trait-ink: #3d3026; }
+.about-trait-grid .about-trait[data-variant="3"] { --trait-paper: #a7a4b6; --trait-ink: #31303d; }
+.about-trait-grid .about-trait[data-variant="4"] { --trait-paper: #9daeb4; --trait-ink: #29373d; }
+.about-trait-grid .about-trait[data-variant="2"].about-trait-active { background: #28221e; border-color: #8c7867; }
+.about-trait-grid .about-trait[data-variant="3"].about-trait-active { background: #22232a; border-color: #77798c; }
+.about-trait-grid .about-trait[data-variant="4"].about-trait-active { background: #1d282d; border-color: #708d99; }
+.about-trait-grid .about-trait-links.about-trait-active { background: #172527; }
+@media (hover: hover) {
+  .about-trait-grid .about-trait:not(.about-trait-links):hover { background: #142025; }
+  .about-trait-grid .about-trait[data-variant="2"]:hover { background: #28221e; }
+  .about-trait-grid .about-trait[data-variant="3"]:hover { background: #22232a; }
+  .about-trait-grid .about-trait[data-variant="4"]:hover { background: #1d282d; }
+  .about-trait-grid .about-trait:hover .about-trait-title { color: #f4f8f7; }
+  .about-trait-grid .about-trait:hover .about-trait-detail { color: #b4c9c9; }
+}
 .about-trait[data-variant="1"] { --trait-paper: #d7eae5; --trait-ink: #16372f; }
 .about-trait[data-variant="2"] { --trait-paper: #f1d7c8; --trait-ink: #482a27; }
 .about-trait[data-variant="3"] { --trait-paper: #e1dcf0; --trait-ink: #30294b; }

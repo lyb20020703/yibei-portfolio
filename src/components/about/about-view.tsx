@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useState } from "react";
 import { courses, education, honors, languages, traits } from "@/data/profile";
 import { siteCopy } from "@/data/site";
 import { useLanguage } from "@/context/language-context";
@@ -30,6 +31,7 @@ const item = {
 
 export function AboutView() {
   const { t } = useLanguage();
+  const [activeTrait, setActiveTrait] = useState<number | null>(null);
 
   return (
     <div className="px-4 pb-24 sm:px-6 lg:px-8">
@@ -61,16 +63,20 @@ export function AboutView() {
           </motion.p>
         </header>
 
-        <motion.div variants={grid} initial="hidden" animate="show" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <motion.div variants={grid} initial="hidden" animate="show" className="about-trait-grid grid gap-3 sm:grid-cols-2 lg:grid-cols-3" onMouseLeave={() => setActiveTrait(null)}>
           {traits.map((trait, index) => (
             <motion.div
               key={trait.title.en}
               variants={item}
-              whileHover={trait.links ? undefined : { y: -4 }}
+              layout
+              onMouseEnter={() => setActiveTrait(index)}
+              onFocusCapture={() => setActiveTrait(index)}
+              onClick={() => setActiveTrait(index)}
               transition={{ type: "spring", stiffness: 320, damping: 26 }}
               className={cn(
                 "about-trait group relative overflow-hidden rounded-[16px] border border-white/10 bg-white/[0.03] p-6",
-                trait.links && "about-trait-links sm:col-span-2 sm:p-7"
+                trait.links && "about-trait-links sm:p-7",
+                activeTrait === index && "about-trait-active"
               )}
               data-variant={index}
             >
@@ -96,7 +102,7 @@ export function AboutView() {
                     window.history.replaceState(null, "", "#game-library");
                   }} />
               )}
-              {trait.links && (
+              {trait.links && activeTrait === index && (
                 <div className="relative mt-5 grid gap-2 sm:grid-cols-3">
                   {trait.links.map((link) => (
                     <a
