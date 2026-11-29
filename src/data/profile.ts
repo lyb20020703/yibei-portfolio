@@ -186,6 +186,10 @@ export type Trait = {
 
 export const traits: Trait[] = [
   {
+    title: { zh: "设计出身", en: "Trained in design" },
+    detail: { zh: "视觉传达到工业设计工程", en: "Visual communication, then design engineering" }
+  },
+  {
     title: { zh: "小红书创作者", en: "Xiaohongshu creator" },
     detail: {
       zh: "从 0 到 1 运营 3 个账号，品牌号 20 天粉丝增长 4000+，视频笔记累计播放 150 万+。",
@@ -220,14 +224,6 @@ export const traits: Trait[] = [
   {
     title: { zh: "互联网原住民", en: "Internet native" },
     detail: { zh: "热爱创作与互联网文化", en: "Into making things and internet culture" }
-  },
-  {
-    title: { zh: "设计出身", en: "Trained in design" },
-    detail: { zh: "视觉传达到工业设计工程", en: "Visual communication, then design engineering" }
-  },
-  {
-    title: { zh: "热爱同人文化", en: "Fan culture enthusiast" },
-    detail: { zh: "喜欢创作、交流，也喜欢看大家如何把热爱变成作品。", en: "I enjoy creating, sharing, and seeing how people turn what they love into something new." }
   }
 ];
 

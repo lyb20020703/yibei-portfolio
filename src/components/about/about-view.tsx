@@ -29,6 +29,15 @@ const item = {
   show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } }
 };
 
+function jumpToSection(event: React.MouseEvent<HTMLAnchorElement>, id: string) {
+  event.preventDefault();
+  document.getElementById(id)?.scrollIntoView({
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    block: "start"
+  });
+  window.history.replaceState(null, "", `#${id}`);
+}
+
 export function AboutView() {
   const { t } = useLanguage();
   const [activeTrait, setActiveTrait] = useState<number | null>(null);
@@ -75,6 +84,7 @@ export function AboutView() {
               transition={{ duration: 0.35 }}
               className={cn(
                 "about-interest group relative border-b border-white/15 px-2 py-7 sm:px-5 sm:py-8",
+                (trait.title.en === "Loves games" || trait.title.en === "Trained in design") && "cursor-pointer",
                 activeTrait === index && "about-interest-active"
               )}
               data-variant={index}
@@ -89,16 +99,13 @@ export function AboutView() {
                   ) : <span className="about-trait-symbol" />}
                 </span>
               </div>
-              {trait.title.en === "Loves games" && (
-                <a href="#game-library" aria-label={t(trait.title)} className="focus-ring absolute inset-0"
-                  onClick={(event) => {
-                    event.preventDefault();
-                    document.getElementById("game-library")?.scrollIntoView({
-                      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-                      block: "start"
-                    });
-                    window.history.replaceState(null, "", "#game-library");
-                  }} />
+              {(trait.title.en === "Loves games" || trait.title.en === "Trained in design") && (
+                <a
+                  href={trait.title.en === "Loves games" ? "#game-library" : "#education"}
+                  aria-label={t(trait.title)}
+                  className="focus-ring absolute inset-0"
+                  onClick={(event) => jumpToSection(event, trait.title.en === "Loves games" ? "game-library" : "education")}
+                />
               )}
               {trait.links && activeTrait === index && (
                 <div className="relative mt-6 grid gap-2 sm:grid-cols-3">
@@ -130,7 +137,7 @@ export function AboutView() {
 
         <div className="mt-28 grid gap-16 lg:grid-cols-2 lg:gap-20">
           <Reveal>
-            <h2 className="text-2xl font-medium text-white sm:text-3xl">{t(copy.education)}</h2>
+            <h2 id="education" className="scroll-mt-32 text-2xl font-medium text-white sm:text-3xl">{t(copy.education)}</h2>
             <ol className="mt-8 space-y-7 border-l border-white/10 pl-7">
               {education.map((entry) => (
                 <li key={entry.period} className="relative">
