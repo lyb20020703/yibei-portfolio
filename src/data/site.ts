@@ -312,6 +312,64 @@ export const projects: Project[] = [
     }
   },
   {
+    slug: "tiryth",
+    category: "uiux",
+    section: "ai-product",
+    title: { zh: "灵魂旅迹 · TIRYTH", en: "TIRYTH" },
+    date: "2025.12",
+    tags: {
+      zh: ["产品经理", "AI 情感陪伴", "微信小程序"],
+      en: ["Product Management", "AI Companionship", "WeChat Mini Program"]
+    },
+    excerpt: {
+      zh: "以东方命理画像、西方塔罗与情绪日记为入口的 AI 自我探索小程序。我负责画像 Tab 的完整产品定义，将一次生成的长期画像与每日更新的灵魂地图分开，并定义首页状态、信息采集流程和报告交付规则。",
+      en: "An AI self-exploration mini program built around Eastern astrology, tarot, and emotional journaling. I owned the Portrait tab's product definition, separating the one-time portrait from the daily Soul Map and specifying homepage states, onboarding, and report rules."
+    },
+    cover: { tone: "violet", label: "TIRYTH" },
+    assets: withProjectMedia(projectAssets("uiux", "tiryth"), {
+      coverImage: "/assets/uiux/tiryth/cover/tiryth-cover.png",
+      bannerImage: "/assets/uiux/tiryth/cover/tiryth-cover.png"
+    }),
+    meta: {
+      role: { zh: "产品经理 / 产品设计，负责画像 Tab", en: "Product Manager / Product Designer, Portrait tab" },
+      format: { zh: "项目制实习 · 团队合作", en: "Project-based internship · Team project" }
+    },
+    bannerLayout: "full-image",
+    theme: { background: "#0d0e10", text: "#ffffff", underline: "#85a7c7" },
+    detailMode: "gallery-only",
+    gallery: [
+      { title: { zh: "产品定位与模块分工", en: "Product Positioning & Module Roles" }, src: "/assets/uiux/tiryth/pages/page-02.png" },
+      { title: { zh: "我的职责：画像 Tab 产品定义", en: "My Role: Defining the Portrait Tab" }, src: "/assets/uiux/tiryth/pages/page-03.png" },
+      { title: { zh: "画像首页：建立前与建立后", en: "Portrait Home: Before & After Creation" }, src: "/assets/uiux/tiryth/pages/page-04.png" },
+      { title: { zh: "自我认知工坊与每日内容", en: "Self-Discovery Workshop & Daily Content" }, src: "/assets/uiux/tiryth/pages/page-05.png" },
+      { title: { zh: "首次建立画像的信息采集流程", en: "Onboarding for the First Portrait" }, src: "/assets/uiux/tiryth/pages/page-06.png" },
+      { title: { zh: "灵魂画像：固定框架，个性化内容", en: "Soul Portrait: Shared Structure, Personal Content" }, src: "/assets/uiux/tiryth/pages/page-07.png" },
+      { title: { zh: "灵魂地图：每日更新的短报告", en: "Soul Map: A Short Daily Report" }, src: "/assets/uiux/tiryth/pages/page-08.png" }
+    ],
+    details: {
+      intro: {
+        zh: "灵魂旅迹是一个团队合作的 AI 自我探索小程序。我负责画像 Tab 的产品定义与关键界面设计。",
+        en: "TIRYTH is a team-built AI self-exploration mini program. I defined the Portrait tab and designed its key interfaces."
+      },
+      sections: [
+        {
+          title: { zh: "长短报告分工", en: "Long-form and daily reports" },
+          body: {
+            zh: "灵魂画像基于生辰信息与 MBTI 生成，供用户长期回看；自我认知工坊中的灵魂地图每日更新，提供更轻量的当日解读。",
+            en: "The Soul Portrait uses birth details and MBTI to create a report users can revisit. In the Self-Discovery Workshop, the Soul Map refreshes daily with a shorter reading."
+          }
+        },
+        {
+          title: { zh: "从产品定义到研发交付", en: "From product definition to engineering handoff" },
+          body: {
+            zh: "我定义了画像生成前后的首页状态、分步信息采集，以及报告的内容模块、阅读顺序和视觉基调。研发沿用统一报告框架呈现因用户而异的内容。",
+            en: "I specified home states before and after portrait generation, step-by-step data collection, and the report's sections, reading order, and visual direction. Engineering uses the shared framework to present personalized content."
+          }
+        }
+      ]
+    }
+  },
+  {
     slug: "mulan",
     category: "games",
     section: "games",
