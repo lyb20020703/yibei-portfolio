@@ -318,8 +318,8 @@ export const projects: Project[] = [
     title: { zh: "灵魂旅迹 · TIRYTH", en: "TIRYTH" },
     date: "2025.12",
     tags: {
-      zh: ["产品经理", "AI 情感陪伴", "微信小程序"],
-      en: ["Product Management", "AI Companionship", "WeChat Mini Program"]
+      zh: ["项目制实习", "AI 玄学"],
+      en: ["Project-based Internship", "AI Divination"]
     },
     excerpt: {
       zh: "以东方命理画像、西方塔罗与情绪日记为入口的 AI 自我探索小程序。我负责画像 Tab 的完整产品定义，将一次生成的长期画像与每日更新的灵魂地图分开，并定义首页状态、信息采集流程和报告交付规则。",
