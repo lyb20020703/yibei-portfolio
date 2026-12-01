@@ -534,7 +534,10 @@ export const projects: Project[] = [
     theme: { background: "#050505", text: "#ffffff", underline: "#A8CFB9" },
     gallery: [
       { title: { zh: "一亿元，七天，花光它", en: "One Hundred Million. Seven Days. Spend It All." }, src: "/assets/games/billionaire/cover/homepage.png" },
-      { title: { zh: "奖励背后的隐藏条款", en: "The Fine Print" }, src: "/assets/games/billionaire/gallery/rules.png" }
+      { title: { zh: "奖励背后的隐藏条款", en: "The Fine Print" }, src: "/assets/games/billionaire/gallery/rules.png" },
+      { title: { zh: "游戏主视觉", en: "Game Key Visual" }, src: "/assets/games/billionaire/gallery/portfolio/key-visual.jpg" },
+      { title: { zh: "店铺界面", en: "Shop Interface" }, src: "/assets/games/billionaire/gallery/portfolio/shop.jpg" },
+      { title: { zh: "卡牌设计", en: "Card Design" }, src: "/assets/games/billionaire/gallery/portfolio/cards.jpg" }
     ],
     details: {
       intro: {
