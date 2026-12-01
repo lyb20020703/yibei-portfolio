@@ -91,7 +91,7 @@ export type Project = {
       title: LocalizedText;
       body: LocalizedText;
       flow?: LocalizedText[];
-      illustration?: string;
+      streetscape?: { src: string; label: LocalizedText }[];
     }>;
   };
 };
@@ -547,7 +547,14 @@ export const projects: Project[] = [
       sections: [
         {
           title: { zh: "探索商业街", en: "Explore the Shopping Street" },
-          illustration: "/assets/games/billionaire/gallery/portfolio/map-shop.png",
+          streetscape: [
+            { src: "/assets/games/billionaire/gallery/portfolio/tea-shop.png", label: { zh: "奶茶店", en: "Bubble tea shop" } },
+            { src: "/assets/games/billionaire/gallery/portfolio/map-shop.png", label: { zh: "珠宝店", en: "Jewelry shop" } },
+            { src: "/assets/games/billionaire/gallery/portfolio/lottery-shop.png", label: { zh: "彩票店", en: "Lottery shop" } },
+            { src: "/assets/games/billionaire/gallery/portfolio/car-shop.png", label: { zh: "豪车店", en: "Luxury car dealership" } },
+            { src: "/assets/games/billionaire/gallery/portfolio/yacht-shop.png", label: { zh: "游艇店", en: "Yacht shop" } },
+            { src: "/assets/games/billionaire/gallery/portfolio/rocket-shop.png", label: { zh: "火箭公司", en: "Rocket company" } }
+          ],
           flow: [
             { zh: "停止骰子转盘", en: "Stop the dice spinner" },
             { zh: "按点数移动", en: "Move by the result" },

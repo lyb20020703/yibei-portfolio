@@ -283,9 +283,15 @@ export function ProjectDetail({ project }: { project: Project }) {
               >
                 <h2 className={cn("text-2xl font-medium", isLightTheme ? "text-black" : "text-white")}>{t(section.title)}</h2>
                 <p className={cn("mt-4 text-base leading-8", isLightTheme ? "text-black/64" : "text-white/56")}>{t(section.body)}</p>
-                {section.illustration && (
-                  <div className="relative mt-5 h-28 w-40">
-                    <Image src={section.illustration} alt="" fill sizes="160px" className="object-contain object-left" />
+                {section.streetscape && (
+                  <div className="mt-5 overflow-x-auto" tabIndex={0} role="region" aria-label={locale === "zh" ? "商业街店铺" : "Shopping street storefronts"}>
+                    <ul className="relative isolate flex min-w-[36rem] items-end gap-1 border-b border-white/15 pb-4 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-1.5 after:-z-10 after:border-b after:border-dashed after:border-white/25">
+                      {section.streetscape.map((shop) => (
+                        <li key={shop.src} className="relative aspect-square min-w-0 flex-1">
+                          <Image src={shop.src} alt={t(shop.label)} fill sizes="(min-width: 1024px) 150px, 100px" className="object-contain object-bottom" />
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 )}
                 {section.flow && (
