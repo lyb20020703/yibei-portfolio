@@ -338,6 +338,7 @@ export const projects: Project[] = [
     theme: { background: "#0d0e10", text: "#ffffff", underline: "#85a7c7" },
     detailMode: "gallery-only",
     gallery: [
+      { src: "/assets/uiux/tiryth/pages/page-01.png" },
       { title: { zh: "产品定位与模块分工", en: "Product Positioning & Module Roles" }, src: "/assets/uiux/tiryth/pages/page-02.png" },
       { title: { zh: "我的职责：画像 Tab 产品定义", en: "My Role: Defining the Portrait Tab" }, src: "/assets/uiux/tiryth/pages/page-03.png" },
       { title: { zh: "画像首页：建立前与建立后", en: "Portrait Home: Before & After Creation" }, src: "/assets/uiux/tiryth/pages/page-04.png" },
