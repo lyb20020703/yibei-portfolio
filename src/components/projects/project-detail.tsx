@@ -283,6 +283,21 @@ export function ProjectDetail({ project }: { project: Project }) {
               >
                 <h2 className={cn("text-2xl font-medium", isLightTheme ? "text-black" : "text-white")}>{t(section.title)}</h2>
                 <p className={cn("mt-4 text-base leading-8", isLightTheme ? "text-black/64" : "text-white/56")}>{t(section.body)}</p>
+                {section.illustration && (
+                  <div className="relative mt-5 h-28 w-40">
+                    <Image src={section.illustration} alt="" fill sizes="160px" className="object-contain object-left" />
+                  </div>
+                )}
+                {section.flow && (
+                  <ol aria-label={locale === "zh" ? "玩法示意" : "Gameplay diagram"} className="mt-6 grid gap-2 sm:grid-cols-3">
+                    {section.flow.map((step, index) => (
+                      <li key={step.zh} className="flex items-start gap-3 rounded-lg border border-current/15 px-4 py-4 text-sm leading-6">
+                        <span aria-hidden="true" className="tabular-nums opacity-60">{String(index + 1).padStart(2, "0")}</span>
+                        <span>{t(step)}</span>
+                      </li>
+                    ))}
+                  </ol>
+                )}
               </section>
             ))}
           </div>

@@ -90,6 +90,8 @@ export type Project = {
     sections: Array<{
       title: LocalizedText;
       body: LocalizedText;
+      flow?: LocalizedText[];
+      illustration?: string;
     }>;
   };
 };
@@ -533,8 +535,6 @@ export const projects: Project[] = [
     bannerLayout: "full-image",
     theme: { background: "#050505", text: "#ffffff", underline: "#A8CFB9" },
     gallery: [
-      { title: { zh: "一亿元，七天，花光它", en: "One Hundred Million. Seven Days. Spend It All." }, src: "/assets/games/billionaire/cover/homepage.png" },
-      { title: { zh: "奖励背后的隐藏条款", en: "The Fine Print" }, src: "/assets/games/billionaire/gallery/rules.png" },
       { title: { zh: "游戏主视觉", en: "Game Key Visual" }, src: "/assets/games/billionaire/gallery/portfolio/key-visual.jpg" },
       { title: { zh: "店铺界面", en: "Shop Interface" }, src: "/assets/games/billionaire/gallery/portfolio/shop.jpg" },
       { title: { zh: "卡牌设计", en: "Card Design" }, src: "/assets/games/billionaire/gallery/portfolio/cards.jpg" }
@@ -547,19 +547,31 @@ export const projects: Project[] = [
       sections: [
         {
           title: { zh: "探索商业街", en: "Explore the Shopping Street" },
+          illustration: "/assets/games/billionaire/gallery/portfolio/map-shop.png",
+          flow: [
+            { zh: "停止骰子转盘", en: "Stop the dice spinner" },
+            { zh: "按点数移动", en: "Move by the result" },
+            { zh: "触发店铺或事件", en: "Trigger a shop or event" }
+          ],
           body: { zh: "点击骰子转盘暂停指针，决定前进步数。沿途触发店铺、随机事件、休息和奖励；每天默认四次骰子行动，在有限回合里规划消费路线。", en: "Stop the dice spinner to decide how far to move. Encounter shops, random events, rest stops, and rewards, planning your spending route around four default dice actions each day." }
         },
         {
           title: { zh: "用卡牌完成消费", en: "Spend Through Card Battles" },
+          flow: [
+            { zh: "拖入 3 个共用行动槽", en: "Fill three shared action slots" },
+            { zh: "道具独立，依序结算", en: "Use a separate item slot and resolve in order" },
+            { zh: "达成店铺消费目标", en: "Meet the shop spending target" }
+          ],
           body: { zh: "消费卡与消费力卡共用三个行动槽，道具卡拥有独立槽位。拖拽摆牌、依次结算，累计消费达到店铺目标即可获胜；消费力跨战斗保留，耗尽则失败。", en: "Spending and spending-power cards share three action slots, with a separate slot for items. Drag cards into place and resolve them in order to meet each shop's spending target. Spending power persists between battles; running out ends the run." }
         },
         {
           title: { zh: "构筑成长与七天挑战", en: "Deckbuilding & the Seven-Day Challenge" },
+          flow: [
+            { zh: "用欠条买牌或删牌", en: "Spend IOUs to buy or remove cards" },
+            { zh: "选择增益，日终结算", en: "Choose buffs and settle each day" },
+            { zh: "第七天：负债评级与结局", en: "Day seven: debt rating and ending" }
+          ],
           body: { zh: "用欠条购买新卡或删除基础牌，战斗胜利后选择永久 Buff。未使用的欠条在日终自动抵扣资产，七天后根据消费与负债解锁不同结局：花得越多、负债越深，最终评级越高。", en: "Use IOUs to buy cards or remove starter cards, and choose permanent buffs after victories. Unused IOUs offset assets at the end of each day. After seven days, spending and debt determine your ending: spend more and go deeper into debt for a higher rating." }
-        },
-        {
-          title: { zh: "开发状态", en: "Development Status" },
-          body: { zh: "目前为持续迭代中的 MVP，界面、素材与数值仍在调整。仓库使用 Unity 6000.0.30f1，打开 StartScene 即可在编辑器运行；当前页面展示项目设定与原始美术素材，并非游戏实机截图，暂未提供在线试玩。", en: "An actively iterated MVP with UI, assets, and balancing still evolving. Open StartScene in Unity 6000.0.30f1 to run it in the editor. This page presents the concept and repository artwork, not gameplay screenshots. No browser demo is currently available." }
         }
       ]
     }
