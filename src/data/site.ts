@@ -1149,7 +1149,16 @@ export const projects: Project[] = [
         title: { zh: "百分之思项目视频", en: "Percent Thought project video" },
         aspect: "wide"
       }
-    }
+    },
+    gallery: [
+      { images: [
+        "/assets/ai-films/auralis-film/gallery/03-1.png",
+        "/assets/ai-films/auralis-film/gallery/03-2.png",
+        "/assets/ai-films/auralis-film/gallery/03-3.png",
+        "/assets/ai-films/auralis-film/gallery/03-4.png",
+        "/assets/ai-films/auralis-film/gallery/03-5.png"
+      ] }
+    ]
   }
 ];
 
