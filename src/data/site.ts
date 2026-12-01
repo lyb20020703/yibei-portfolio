@@ -327,8 +327,8 @@ export const projects: Project[] = [
     },
     cover: { tone: "violet", label: "TIRYTH" },
     assets: withProjectMedia(projectAssets("uiux", "tiryth"), {
-      coverImage: "/assets/uiux/tiryth/cover/tiryth-cover.png",
-      bannerImage: "/assets/uiux/tiryth/cover/tiryth-cover.png"
+      coverImage: "/assets/uiux/tiryth/cover/tiryth-showcase.jpg",
+      bannerImage: "/assets/uiux/tiryth/cover/tiryth-showcase.jpg"
     }),
     meta: {
       role: { zh: "产品经理 / 产品设计，负责画像 Tab", en: "Product Manager / Product Designer, Portrait tab" },
