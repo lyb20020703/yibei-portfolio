@@ -722,8 +722,8 @@ export const projects: Project[] = [
         ]
       },
       {
-        title: { zh: "日常应用场景", en: "Everyday Applications" },
-        src: "/assets/uiux/moodium/gallery/slide-08.jpg"
+        title: { zh: "手机端推广适配", en: "Mobile Adaptation & Outreach" },
+        src: "/assets/uiux/moodium/gallery/mobile-adaptation.png"
       },
       {
         src: "/assets/uiux/moodium/gallery/slide-10.jpg"
