@@ -50,7 +50,7 @@ export const experiences: Experience[] = [
         en: "Chat Agent redesign: rebuilt the workspace so conversation and assets sit side by side, connecting viewing, referencing, and re-editing assets; planned how Skills from the Market are called inside the chat."
       },
       {
-        zh: "Skills/MCP 评测：从游戏研发场景出发，覆盖 2D/3D 美术生产、Unity/UE 引擎开发等管线，推动 14 个高价值 Skills/MCP 接入平台。",
+        zh: "Skills/MCP 测评调研：从游戏研发场景出发，覆盖 2D/3D 美术生产、Unity/UE 引擎开发等管线，推动 14 个高价值 Skills/MCP 接入平台。",
         en: "Skills/MCP evaluation: assessed tools across 2D/3D art and Unity/UE pipelines from real game production needs, and brought 14 high-value Skills/MCPs onto the platform."
       },
       {
@@ -267,7 +267,7 @@ export const agentReplies: AgentReply[] = [
     keywords: ["腾讯", "tencent", "gamepilot", "实习", "intern", "model", "agent"],
     skill: "search_experience",
     answer: {
-      zh: "在 AI 效能平台做 GamePilot：改版 Chat Agent 的工作区交互，评测并推动 14 个 Skills/MCP 接入，主导 Model Hub 从 0 到 1 上线。",
+      zh: "在 AI 效能平台做 GamePilot：改版 Chat Agent 的工作区交互，开展 Skills/MCP 测评调研并推动 14 个 Skills/MCP 接入，主导 Model Hub 从 0 到 1 上线。",
       en: "I worked on GamePilot: redesigned the Chat Agent workspace, evaluated and onboarded 14 Skills/MCPs, and led Model Hub from zero to launch."
     },
     link: { href: "/portfolio#ai-product", label: { zh: "看 AI 产品", en: "See AI products" } }
