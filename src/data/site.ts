@@ -702,6 +702,7 @@ export const projects: Project[] = [
         images: [
           "/assets/uiux/moodium/gallery/slide-03.jpg",
           "/assets/uiux/moodium/gallery/customizable-touch.png",
+          "/assets/uiux/moodium/gallery/slide-07.jpg",
           "/assets/uiux/moodium/gallery/touch-response.png"
         ]
       },
@@ -719,10 +720,6 @@ export const projects: Project[] = [
           { src: "/assets/uiux/moodium/gallery/portal.gif", left: 53.4, top: 5.55, width: 45, height: 42.7 },
           { src: "/assets/uiux/moodium/gallery/world.gif", left: 53.4, top: 54.4, width: 45, height: 42.7 }
         ]
-      },
-      {
-        title: { zh: "感官世界与材料搭配", en: "Sensory Worlds & Material Pairings" },
-        src: "/assets/uiux/moodium/gallery/slide-07.jpg"
       },
       {
         title: { zh: "日常应用场景", en: "Everyday Applications" },
