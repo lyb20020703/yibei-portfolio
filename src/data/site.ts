@@ -699,7 +699,11 @@ export const projects: Project[] = [
       },
       {
         title: { zh: "产品概念", en: "Product Concept" },
-        src: "/assets/uiux/moodium/gallery/slide-03.jpg"
+        images: [
+          "/assets/uiux/moodium/gallery/customizable-touch.png",
+          "/assets/uiux/moodium/gallery/slide-03.jpg",
+          "/assets/uiux/moodium/gallery/touch-response.png"
+        ]
       },
       {
         title: { zh: "多感官交互", en: "Multisensory Interaction" },
