@@ -124,11 +124,6 @@ export function ProjectDetail({ project }: { project: Project }) {
 
         {isGalleryOnly && project.gallery && !project.galleryTabs && (
           <section className="relative left-1/2 w-screen -translate-x-1/2 space-y-16 px-4 pt-2 sm:space-y-24 sm:px-6 lg:px-8">
-            {project.introCue && (
-              <div className="mx-auto w-full max-w-[92rem]">
-                <PresentationCue headline={t(project.introCue.headline)} keywords={project.introCue.keywords ? t(project.introCue.keywords) : undefined} />
-              </div>
-            )}
             {project.gallery.map((item) => (
               item.layout === "grid" ? (
                 <DetailGridGallerySection
@@ -145,6 +140,10 @@ export function ProjectDetail({ project }: { project: Project }) {
                   title={item.title ? t(item.title) : undefined}
                   images={item.images ?? (item.src ? [item.src] : [])}
                   video={item.video}
+                  videoCue={item.video && project.introCue ? {
+                    headline: t(project.introCue.headline),
+                    keywords: project.introCue.keywords ? t(project.introCue.keywords) : undefined
+                  } : undefined}
                   animatedOverlays={item.animatedOverlays}
                   cues={item.cues?.map((cue) => ({ headline: t(cue.headline), keywords: cue.keywords ? t(cue.keywords) : undefined }))}
                   underlineColor={project.theme?.underline ?? "#561134"}
@@ -392,6 +391,7 @@ function DetailGallerySection({
   title,
   images,
   video,
+  videoCue,
   animatedOverlays,
   descriptions,
   cues,
@@ -402,6 +402,7 @@ function DetailGallerySection({
   title?: string;
   images: string[];
   video?: { src: string; poster: string };
+  videoCue?: { headline: string; keywords?: string };
   animatedOverlays?: Array<{ src: string; left: number; top: number; width: number; height: number }>;
   descriptions?: Array<string | undefined>;
   cues?: Array<{ headline: string; keywords?: string }>;
@@ -418,6 +419,7 @@ function DetailGallerySection({
       className={cn("mx-auto", contained ? "w-[92vw] max-w-[84rem]" : "w-full max-w-[92rem]")}
     >
       {title && <SectionCaption title={title} titleColor={titleColor} underlineColor={underlineColor} />}
+      {videoCue && <PresentationCue {...videoCue} />}
       {video && (
         <video
           controls
