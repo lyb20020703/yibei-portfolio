@@ -96,6 +96,9 @@ export function ProjectDetail({ project }: { project: Project }) {
               <span aria-hidden="true">↗</span>
             </a>
           )}
+          {project.introCue && (
+            <PresentationCue headline={t(project.introCue.headline)} keywords={project.introCue.keywords ? t(project.introCue.keywords) : undefined} />
+          )}
         </motion.header>
 
         {project.galleryTabs && (
@@ -141,6 +144,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                   images={item.images ?? (item.src ? [item.src] : [])}
                   video={item.video}
                   animatedOverlays={item.animatedOverlays}
+                  cues={item.cues?.map((cue) => ({ headline: t(cue.headline), keywords: cue.keywords ? t(cue.keywords) : undefined }))}
                   underlineColor={project.theme?.underline ?? "#561134"}
                   titleColor={project.theme?.text ?? "#000000"}
                 />
@@ -373,12 +377,22 @@ function ProjectGalleryTabs({
   );
 }
 
+function PresentationCue({ headline, keywords }: { headline: string; keywords?: string }) {
+  return (
+    <div className="mx-auto my-5 max-w-4xl border-l-2 border-current/25 py-1 pl-4 text-left sm:pl-6">
+      <p className="text-lg font-semibold leading-relaxed sm:text-xl">{headline}</p>
+      {keywords && <p className="mt-2 text-sm leading-6 opacity-75 sm:text-base">{keywords}</p>}
+    </div>
+  );
+}
+
 function DetailGallerySection({
   title,
   images,
   video,
   animatedOverlays,
   descriptions,
+  cues,
   underlineColor,
   titleColor,
   contained = false
@@ -388,6 +402,7 @@ function DetailGallerySection({
   video?: { src: string; poster: string };
   animatedOverlays?: Array<{ src: string; left: number; top: number; width: number; height: number }>;
   descriptions?: Array<string | undefined>;
+  cues?: Array<{ headline: string; keywords?: string }>;
   underlineColor: string;
   titleColor: string;
   contained?: boolean;
@@ -416,6 +431,7 @@ function DetailGallerySection({
       <div className={cn(descriptions ? "space-y-20 sm:space-y-28" : "space-y-8 sm:space-y-10")}>
         {images.map((src, index) => (
           <div key={src} className={cn(descriptions && "space-y-6 sm:space-y-8")}>
+            {cues?.[index] && <PresentationCue {...cues[index]} />}
             {descriptions?.[index] && (
               <p className="text-left text-xl font-normal leading-9" style={{ color: titleColor }}>
                 {descriptions[index]}

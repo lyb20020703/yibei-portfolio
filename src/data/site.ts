@@ -49,6 +49,7 @@ export type Project = {
     underline?: string;
   };
   detailMode?: "default" | "gallery-only";
+  introCue?: { headline: LocalizedText; keywords?: LocalizedText };
   bannerLayout?: "full-image";
   galleryTabs?: {
     showcaseLabel: LocalizedText;
@@ -60,6 +61,7 @@ export type Project = {
   };
   gallery?: Array<{
     title?: LocalizedText;
+    cues?: Array<{ headline: LocalizedText; keywords?: LocalizedText }>;
     src?: string;
     images?: string[];
     video?: { src: string; poster: string };
@@ -692,20 +694,11 @@ export const projects: Project[] = [
     bannerLayout: "full-image",
     theme: { background: "#F7F3FC", text: "#000000", underline: "#9365D9" },
     detailMode: "gallery-only",
+    introCue: {
+      headline: { zh: "我是 Moodium 的项目负责人，也负责应用的全栈开发。", en: "I led Moodium and handled full-stack development." },
+      keywords: { zh: "真实感官袋 × 头显视听反馈｜Vision Pro + Unity 已实现｜PICO Space 原生版推进中", en: "Physical sensory pouch × headset feedback · Vision Pro + Unity built · Native PICO Space version in progress" }
+    },
     gallery: [
-      {
-        title: { zh: "问题与目标用户", en: "Problem & Audience" },
-        src: "/assets/uiux/moodium/gallery/slide-02.jpg"
-      },
-      {
-        title: { zh: "产品概念", en: "Product Concept" },
-        images: [
-          "/assets/uiux/moodium/gallery/slide-03.jpg",
-          "/assets/uiux/moodium/gallery/customizable-touch.png",
-          "/assets/uiux/moodium/gallery/slide-07.jpg",
-          "/assets/uiux/moodium/gallery/touch-response.png"
-        ]
-      },
       {
         title: { zh: "实机演示", en: "Product Demo" },
         video: {
@@ -714,7 +707,40 @@ export const projects: Project[] = [
         }
       },
       {
+        title: { zh: "问题与目标用户", en: "Problem & Audience" },
+        cues: [{ headline: { zh: "捏捏玩具有真实触感，ASMR 有丰富的视听氛围；我想把这两种体验接起来。", en: "Squishy toys offer real tactile feedback, while ASMR creates rich audiovisual atmospheres. I wanted to bring the two together." } }],
+        src: "/assets/uiux/moodium/gallery/slide-02.jpg"
+      },
+      {
+        title: { zh: "产品概念", en: "Product Concept" },
+        cues: [
+          { headline: { zh: "如果保留真实触感，同时让每一次拍捏改变用户看到和听到的世界，会是什么体验？", en: "What if every tap and squeeze changed what users saw and heard, without losing the real sensation of touch?" } },
+          {
+            headline: { zh: "我们统一了感官袋的外壳，但把选择触感的权利留给用户。", en: "We kept the pouch design consistent and let users choose how it feels." },
+            keywords: { zh: "「万物皆是解压玩具」｜可更换填充物｜软硬、回弹、声音", en: "Anything can be a fidget toy · Replaceable fillings · Firmness, rebound, sound" }
+          },
+          {
+            headline: { zh: "材料建议不是标准答案，而是让手上的触感和数字世界的氛围一致。", en: "Material suggestions help the real sensation match the mood of the digital world." },
+            keywords: { zh: "按主题推荐材料｜画面与声音延续同一种感受", en: "Theme-based materials · Visuals and sound reinforce the same feeling" }
+          },
+          {
+            headline: { zh: "“把 Moodi 救出来”给了用户一个自然伸手的理由，反馈也从袋子一步步扩展到整个房间。", en: "Rescuing Moodi gives users a reason to reach out, as feedback grows from the pouch to the whole room." },
+            keywords: { zh: "选主题、磁吸识别贴纸 → Moodi 逐次上浮、粒子迸出 → 糖纸 Shader、糖果屋", en: "Choose a theme and attach its magnetic marker → Moodi rises and particles burst → Candy-wrapper shader and candy house" }
+          }
+        ],
+        images: [
+          "/assets/uiux/moodium/gallery/slide-03.jpg",
+          "/assets/uiux/moodium/gallery/customizable-touch.png",
+          "/assets/uiux/moodium/gallery/slide-07.jpg",
+          "/assets/uiux/moodium/gallery/touch-response.png"
+        ]
+      },
+      {
         title: { zh: "多感官交互", en: "Multisensory Interaction" },
+        cues: [{
+          headline: { zh: "我先验证最短链路：拍一下袋子，头显能不能在正确的位置给出视听回应？", en: "I tested the shortest loop first: can one tap trigger a response you can see and hear in the right place?" },
+          keywords: { zh: "ARKit 定位袋子 → XR Hands 将关节转为世界坐标、检测新的有效接触 → Unity 粒子与空间音频", en: "ARKit tracks the pouch → XR Hands joints move to world space to detect new contact → Unity particles and spatial audio" }
+        }],
         src: "/assets/uiux/moodium/gallery/slide-05-background.jpg",
         animatedOverlays: [
           { src: "/assets/uiux/moodium/gallery/interaction.gif", left: 51.55, top: 2.9, width: 43.5, height: 46.8 }
@@ -722,6 +748,10 @@ export const projects: Project[] = [
       },
       {
         title: { zh: "点云世界", en: "Point Cloud Worlds" },
+        cues: [{
+          headline: { zh: "除了通过拍捏释放压力，我还做了一个可以自己走进去、慢下来待一会儿的世界。", en: "Beyond tapping and squeezing, I built a place users can walk into and spend a quiet moment." },
+          keywords: { zh: "门外先看 → 自己迈步跨过边界 → 进去后自由停留和转头｜高斯点云：轮廓可辨，边缘颗粒化", en: "Preview from outside → Step through → Pause and look around freely · Gaussian point clouds: recognizable shapes, grainy edges" }
+        }],
         src: "/assets/uiux/moodium/gallery/slide-06-background.jpg",
         animatedOverlays: [
           { src: "/assets/uiux/moodium/gallery/portal.gif", left: 53.4, top: 5.55, width: 45, height: 42.7 },
@@ -730,6 +760,10 @@ export const projects: Project[] = [
       },
       {
         title: { zh: "手机端推广适配", en: "Mobile Adaptation & Outreach" },
+        cues: [{
+          headline: { zh: "没有头显，也能把手机吸在感官袋上，边捏边看反馈。", en: "Without a headset, users can attach a phone to the pouch and see feedback as they squeeze." },
+          keywords: { zh: "磁吸固定｜更轻的体验入口｜头显端：全房间反馈与主动走入空间", en: "Magnetic mount · Easier entry · Headset: room-scale feedback and walking into a world" }
+        }],
         src: "/assets/uiux/moodium/gallery/mobile-adaptation.png"
       },
       {
