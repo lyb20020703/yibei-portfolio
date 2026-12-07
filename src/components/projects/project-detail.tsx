@@ -96,9 +96,6 @@ export function ProjectDetail({ project }: { project: Project }) {
               <span aria-hidden="true">↗</span>
             </a>
           )}
-          {project.introCue && (
-            <PresentationCue headline={t(project.introCue.headline)} keywords={project.introCue.keywords ? t(project.introCue.keywords) : undefined} />
-          )}
         </motion.header>
 
         {project.galleryTabs && (
@@ -127,6 +124,11 @@ export function ProjectDetail({ project }: { project: Project }) {
 
         {isGalleryOnly && project.gallery && !project.galleryTabs && (
           <section className="relative left-1/2 w-screen -translate-x-1/2 space-y-16 px-4 pt-2 sm:space-y-24 sm:px-6 lg:px-8">
+            {project.introCue && (
+              <div className="mx-auto w-full max-w-[92rem]">
+                <PresentationCue headline={t(project.introCue.headline)} keywords={project.introCue.keywords ? t(project.introCue.keywords) : undefined} />
+              </div>
+            )}
             {project.gallery.map((item) => (
               item.layout === "grid" ? (
                 <DetailGridGallerySection
@@ -379,8 +381,8 @@ function ProjectGalleryTabs({
 
 function PresentationCue({ headline, keywords }: { headline: string; keywords?: string }) {
   return (
-    <div className="mx-auto my-5 max-w-4xl border-l-2 border-current/25 py-1 pl-4 text-left sm:pl-6">
-      <p className="text-lg font-semibold leading-relaxed sm:text-xl">{headline}</p>
+    <div className="mb-6 text-left">
+      <p className="text-xl font-normal leading-9">{headline}</p>
       {keywords && <p className="mt-2 text-sm leading-6 opacity-75 sm:text-base">{keywords}</p>}
     </div>
   );

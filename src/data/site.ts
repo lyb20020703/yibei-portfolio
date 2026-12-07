@@ -696,7 +696,7 @@ export const projects: Project[] = [
     detailMode: "gallery-only",
     introCue: {
       headline: { zh: "我是 Moodium 的项目负责人，也负责应用的全栈开发。", en: "I led Moodium and handled full-stack development." },
-      keywords: { zh: "真实感官袋 × 头显视听反馈｜Vision Pro + Unity 已实现｜PICO Space 原生版推进中", en: "Physical sensory pouch × headset feedback · Vision Pro + Unity built · Native PICO Space version in progress" }
+      keywords: { zh: "Vision Pro + Unity 开发", en: "Developed with Vision Pro + Unity" }
     },
     gallery: [
       {
