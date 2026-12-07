@@ -709,7 +709,7 @@ export const projects: Project[] = [
       {
         title: { zh: "实机演示", en: "Product Demo" },
         video: {
-          src: "/assets/uiux/moodium/videos/demo-hd.mp4",
+          src: "/assets/uiux/moodium/videos/demo-exhibition.mp4",
           poster: "/assets/uiux/moodium/gallery/slide-04.jpg"
         }
       },
