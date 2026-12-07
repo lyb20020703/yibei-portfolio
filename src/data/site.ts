@@ -707,6 +707,13 @@ export const projects: Project[] = [
         ]
       },
       {
+        title: { zh: "实机演示", en: "Product Demo" },
+        video: {
+          src: "/assets/uiux/moodium/videos/demo-hd.mp4",
+          poster: "/assets/uiux/moodium/gallery/slide-04.jpg"
+        }
+      },
+      {
         title: { zh: "多感官交互", en: "Multisensory Interaction" },
         src: "/assets/uiux/moodium/gallery/slide-05-background.jpg",
         animatedOverlays: [
@@ -727,13 +734,6 @@ export const projects: Project[] = [
       },
       {
         src: "/assets/uiux/moodium/gallery/slide-10.jpg"
-      },
-      {
-        title: { zh: "实机演示", en: "Product Demo" },
-        video: {
-          src: "/assets/uiux/moodium/videos/demo-hd.mp4",
-          poster: "/assets/uiux/moodium/gallery/slide-04.jpg"
-        }
       }
     ]
   },
