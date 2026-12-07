@@ -694,13 +694,6 @@ export const projects: Project[] = [
     detailMode: "gallery-only",
     gallery: [
       {
-        title: { zh: "实机演示", en: "Product Demo" },
-        video: {
-          src: "/assets/uiux/moodium/videos/demo-hd.mp4",
-          poster: "/assets/uiux/moodium/gallery/slide-04.jpg"
-        }
-      },
-      {
         title: { zh: "问题与目标用户", en: "Problem & Audience" },
         src: "/assets/uiux/moodium/gallery/slide-02.jpg"
       },
@@ -733,6 +726,13 @@ export const projects: Project[] = [
       },
       {
         src: "/assets/uiux/moodium/gallery/slide-10.jpg"
+      },
+      {
+        title: { zh: "实机演示", en: "Product Demo" },
+        video: {
+          src: "/assets/uiux/moodium/videos/demo-hd.mp4",
+          poster: "/assets/uiux/moodium/gallery/slide-04.jpg"
+        }
       }
     ]
   },
