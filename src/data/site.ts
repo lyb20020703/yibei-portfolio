@@ -224,6 +224,9 @@ export const siteCopy = {
   }
 };
 
+const modelhubPages = (...pages: number[]) =>
+  pages.map((page) => `/assets/uiux/modelhub/pages/page-${String(page).padStart(2, "0")}.jpg`);
+
 const gamepilotPages = (...pages: number[]) =>
   pages.map((page) => `/assets/uiux/gamepilot/pages/page-${String(page).padStart(2, "0")}.jpg`);
 
@@ -235,12 +238,12 @@ export const projects: Project[] = [
     title: { zh: "GamePilot", en: "GamePilot" },
     date: "2026.10",
     tags: {
-      zh: ["腾讯实习", "Chat Agent", "工作区改版"],
-      en: ["Tencent internship", "Chat Agent", "Workspace redesign"]
+      zh: ["腾讯实习", "Chat Agent", "Model Hub"],
+      en: ["Tencent internship", "Chat Agent", "Model Hub"]
     },
     excerpt: {
-      zh: "AI 游戏资产生成平台的 Chat Agent 改版。用右侧资产抽屉替代预览弹窗，重构对话与资产并行的三栏工作区，并加入评论、擦除、扩图等图片编辑工具。",
-      en: "A Chat Agent redesign for an AI game-asset platform. A right-side asset drawer replaces the preview modal, creating a three-column workspace where conversation and assets stay visible, with comment, erase, and expand tools for images."
+      zh: "AI 游戏资产生成平台的 Chat Agent 改版。用右侧资产抽屉替代预览弹窗，让用户边看图边提需求；用 Outputs 和行内标签找回、引用旧版本；把 AI 修图改成在画面上打点评论。",
+      en: "A Chat Agent redesign for an AI game-asset platform. A right-side asset drawer replaces the preview modal so users can keep talking while they look; Outputs and inline tags bring back earlier versions; AI retouch becomes point comments placed on the image."
     },
     cover: { tone: "violet", label: "GamePilot" },
     assets: withProjectMedia(projectAssets("uiux", "gamepilot"), {
@@ -253,15 +256,18 @@ export const projects: Project[] = [
     bannerLayout: "full-image",
     theme: { background: "#F7F7FC", text: "#000000", underline: "#7A69EE" },
     detailMode: "gallery-only",
+    galleryTabs: {
+      showcaseLabel: { zh: "Chat Agent 改版", en: "Chat Agent Redesign" },
+      researchLabel: { zh: "Model Hub 模型广场", en: "Model Hub" },
+      researchItems: ["/assets/uiux/modelhub/cover/modelhub-card.jpg", ...modelhubPages(1, 2, 3, 4, 5, 6)].map((src) => ({ src }))
+    },
     gallery: [
-      { title: { zh: "项目背景与问题", en: "Background & Problem" }, images: gamepilotPages(1, 2, 3) },
-      { title: { zh: "用户与竞品参考", en: "Users & References" }, images: gamepilotPages(4, 5) },
-      { title: { zh: "设计原则与工作流", en: "Principles & Workflow" }, images: gamepilotPages(6, 7) },
-      { title: { zh: "三栏工作区", en: "Three-Column Workspace" }, images: gamepilotPages(8, 9) },
-      { title: { zh: "资产体系", en: "Asset System" }, images: gamepilotPages(10, 11, 12, 13) },
-      { title: { zh: "图片编辑能力", en: "Image Editing" }, images: gamepilotPages(14, 15, 16, 17) },
-      { title: { zh: "多类型资产与边界", en: "Asset Types & Edge Cases" }, images: gamepilotPages(18, 19) },
-      { title: { zh: "项目落地与复盘", en: "Launch & Reflection" }, images: gamepilotPages(20) }
+      { title: { zh: "项目背景", en: "Background" }, images: gamepilotPages(1, 2) },
+      { title: { zh: "竞品参考", en: "References" }, images: gamepilotPages(3) },
+      { title: { zh: "方案总览与工作区设计", en: "Overview & Workspace" }, images: gamepilotPages(4, 5, 6) },
+      { title: { zh: "资产找回与引用", en: "Finding & Reusing Assets" }, images: gamepilotPages(7, 8) },
+      { title: { zh: "图片编辑设计", en: "Image Editing" }, images: gamepilotPages(9, 10, 11, 12) },
+      { title: { zh: "结果与收尾", en: "Delivery" }, images: gamepilotPages(13) }
     ],
     // The pages above are images, so this text is what the Yibei Agent reads about the project.
     details: {
@@ -275,13 +281,6 @@ export const projects: Project[] = [
           body: {
             zh: "改版前点击对话内资产会打开预览弹窗，弹窗遮挡对话，用户在查看资产、补充提示词、引用旧资产和继续编辑之间要反复开关。本质是对话与资产被设计成了互斥状态。",
             en: "Opening an asset used to launch a preview modal that covered the chat, so users kept opening and closing it to view assets, add prompts, reuse assets, and keep editing. Conversation and assets had been designed as mutually exclusive states."
-          }
-        },
-        {
-          title: { zh: "目标用户", en: "Target users" },
-          body: {
-            zh: "面向游戏工作室的四类美术工种：概念美术、美宣、角色或场景设计、多媒体制作。",
-            en: "Four kinds of game art roles: concept artists, marketing artists, character or environment designers, and multimedia creators."
           }
         },
         {
@@ -299,17 +298,45 @@ export const projects: Project[] = [
           }
         },
         {
-          title: { zh: "资产模型", en: "Asset model" },
+          title: { zh: "资产找回与引用", en: "Finding and reusing assets" },
           body: {
-            zh: "资产分为对话内生成的输出资产、已发送的用户上传、待发送的用户上传三类。三类都能以标签打开，但资产总览只展示输出资产，上传素材作为临时资产，不稀释结果列表。参考图也从输入框上方的缩略图区改成正文内的行内标签。",
-            en: "Assets come from three sources: generated outputs, sent uploads, and pending uploads. All can open as tabs, but the overview lists outputs only, so temporary uploads do not dilute results. Reference images also moved from a thumbnail row into inline tags within the prompt."
+            zh: "Outputs 只收录本次会话生成的结果。用户常见的场景是一张角色图改了四五轮，想找回第一版接着改；把其他工具带入的素材和上传的参考图也放进来，反而增加回找成本。找到旧版本后可以「添加至对话」，以行内标签放进输入框，标签放在句子哪里就表达它和文字的关系。",
+            en: "Outputs lists only what this conversation generated. A typical case is a character image revised four or five times when the user wants the first version back; mixing in uploads and assets from other tools would make that harder. An old version can be added to the chat as an inline tag, and where the tag sits in the sentence says how it relates to the text."
           }
         },
         {
-          title: { zh: "三种编辑，三种发送逻辑", en: "Three edits, three send logics" },
+          title: { zh: "图片编辑", en: "Image editing" },
           body: {
-            zh: "添加评论需要补充语义，所以和中央输入框合并提交；智能擦除只提交原图和遮罩，智能扩图只使用工具条内的提示词，两者都不读取输入框，避免一次局部编辑带上无关内容。",
-            en: "Comments need added meaning, so they are submitted together with the chat input. Smart Erase sends only the image and mask, and Expand Image uses only its toolbar prompt. Neither reads the chat input, so a local edit never carries unrelated content."
+            zh: "参考平台单点工具的使用数据，首期把能接上“选中一张图，带着要求改出下一版”的修图、擦除、扩图放到图旁边，去背景和分层未进首期。AI 修图改成打点评论：每个评论点的坐标和修改意见成对传给 AI，评论像参考图一样以标签进入输入框，整张图的要求可以在对话框补充。擦除和扩图基本沿用原有交互。这套“先指出改哪里，再说清怎么改”的逻辑以后也能扩到文档等资产。",
+            en: "Based on usage of the platform's single-purpose tools, phase one put retouch, erase, and expand next to the image, since each continues the flow of selecting an image and producing the next version; background removal and layering were left out. AI retouch became point comments: each point's coordinates and its instruction go to the model as a pair, comments enter the prompt as tags, and whole-image requests can be added in the chat. Erase and expand mostly keep their original interactions. The same point-then-instruct logic can later extend to documents."
+          }
+        },
+        {
+          title: { zh: "Model Hub 模型广场", en: "Model Hub" },
+          body: {
+            zh: "同一段实习里，我还负责了 GamePilot 模型广场 Model Hub 从 0 到 1 的 UI/UX 设计。平台接入了 100+ 模型和 API，但没有统一的展示入口，目标是展示模型的多样性和平台能提供的服务。",
+            en: "In the same internship I owned the zero-to-one UI/UX design of Model Hub, GamePilot's model marketplace. The platform connected 100+ models and APIs with no place to show them; the goal was to show the range of models and services on offer."
+          }
+        },
+        {
+          title: { zh: "Model Hub：首页入口与广场页", en: "Model Hub: home entry and marketplace" },
+          body: {
+            zh: "平台首页放 Model Hub 模块：一句话说明可以通过 API 接入前沿模型，列出带 New 标签的新模型，并用 Explore Model Hub 进入广场。广场页顶部是 What's New 轮播和搜索，左侧按 Model Type 和 Provider 筛选，右侧是模型卡片网格和分页。",
+            en: "The platform home gets a Model Hub module that states the value in one line, lists new models with a New tag, and links into the marketplace. The marketplace has a What's New carousel and search on top, Model Type and Provider filters on the left, and a card grid with pagination."
+          }
+        },
+        {
+          title: { zh: "Model Hub：筛选、详情与权限", en: "Model Hub: filters, details, and permissions" },
+          body: {
+            zh: "同一筛选组内多选取并集，不同组之间取交集。悬停卡片会浮起，点击弹出覆盖在列表上的详情抽屉，包含试用入口、Overview 与 API Docs、定价、能力和参数。没有权限时信息照常展示，只把 Try now 置灰，悬停提示联系管理员申请权限。",
+            en: "Options within one filter group combine with OR and groups combine with AND. Cards lift on hover, and a click opens a detail drawer over the list with a try-it entry, Overview and API Docs tabs, pricing, capabilities, and parameters. Without permission the information still shows; only Try now is disabled, with a hover hint to ask an administrator."
+          }
+        },
+        {
+          title: { zh: "Model Hub：适配规范", en: "Model Hub: responsive rules" },
+          body: {
+            zh: "卡片网格随容器宽度自动增列，Banner 作为网格项占满整行并随宽度铺开；Banner 大标题最多 2 行、小标题最多 1 行，底部加遮罩保证文字可读。",
+            en: "The card grid adds columns as the container widens, and the banner spans a full row and stretches with it. Banner titles are capped at two lines and subtitles at one, with a bottom mask to keep text readable."
           }
         }
       ]
