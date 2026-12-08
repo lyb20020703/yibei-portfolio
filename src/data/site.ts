@@ -725,7 +725,7 @@ export const projects: Project[] = [
     theme: { background: "#F7F3FC", text: "#000000", underline: "#9365D9" },
     detailMode: "gallery-only",
     introCue: {
-      headline: { zh: "我是 Moodium 的项目负责人，也负责应用的全栈开发。", en: "I led Moodium and handled full-stack development." },
+      headline: { zh: "我的职责：我是 Moodium 的项目负责人，也负责应用的全栈开发。", en: "My role: I led Moodium and handled full-stack development." },
       keywords: { zh: "Vision Pro + Unity 开发", en: "Developed with Vision Pro + Unity" }
     },
     gallery: [
