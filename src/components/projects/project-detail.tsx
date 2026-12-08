@@ -137,7 +137,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                 />
               ) : (
                 <DetailGallerySection
-                  key={item.src ?? item.video?.src ?? item.images?.join("-")}
+                  key={item.src ?? item.video?.embedUrl ?? item.images?.join("-")}
                   title={item.title ? t(item.title) : undefined}
                   images={item.images ?? (item.src ? [item.src] : [])}
                   video={item.video}
@@ -406,7 +406,7 @@ function DetailGallerySection({
 }: {
   title?: string;
   images: string[];
-  video?: { src: string; poster: string };
+  video?: { embedUrl: string };
   videoCue?: { headline: string; keywords?: string };
   animatedOverlays?: Array<{ src: string; left: number; top: number; width: number; height: number }>;
   descriptions?: Array<string | undefined>;
@@ -426,16 +426,14 @@ function DetailGallerySection({
       {title && <SectionCaption title={title} titleColor={titleColor} underlineColor={underlineColor} />}
       {videoCue && <PresentationCue {...videoCue} />}
       {video && (
-        <video
-          controls
-          playsInline
-          preload="none"
-          poster={video.poster}
-          aria-label={title}
-          className="aspect-video w-full rounded-[8px] bg-black object-contain"
-        >
-          <source src={video.src} type="video/mp4" />
-        </video>
+        <iframe
+          src={video.embedUrl}
+          title={title}
+          loading="lazy"
+          className="aspect-video w-full rounded-[8px] bg-black"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+        />
       )}
       <div className={cn(descriptions ? "space-y-20 sm:space-y-28" : "space-y-8 sm:space-y-10")}>
         {images.map((src, index) => (

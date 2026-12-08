@@ -66,7 +66,7 @@ export type Project = {
     cues?: Array<{ headline: LocalizedText; keywords?: LocalizedText }>;
     src?: string;
     images?: string[];
-    video?: { src: string; poster: string };
+    video?: { embedUrl: string };
     animatedOverlays?: Array<{ src: string; left: number; top: number; width: number; height: number }>;
     layout?: "stack" | "grid";
     columns?: 2 | 3 | 4;
@@ -732,8 +732,7 @@ export const projects: Project[] = [
       {
         title: { zh: "实机演示", en: "Product Demo" },
         video: {
-          src: "/assets/uiux/moodium/videos/demo-exhibition.mp4",
-          poster: "/assets/uiux/moodium/gallery/slide-04.jpg"
+          embedUrl: "https://www.youtube.com/embed/5IG3H-1l4-U"
         }
       },
       {
