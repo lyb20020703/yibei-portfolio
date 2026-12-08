@@ -105,6 +105,7 @@ export function ProjectDetail({ project }: { project: Project }) {
             activeTab={activeGalleryTab}
             onChange={setActiveGalleryTab}
             accentColor={project.theme?.underline ?? "#5CF5F8"}
+            activeTextColor={project.galleryTabs.activeTextColor}
           />
         )}
 
@@ -323,13 +324,15 @@ function ProjectGalleryTabs({
   researchLabel,
   activeTab,
   onChange,
-  accentColor
+  accentColor,
+  activeTextColor
 }: {
   showcaseLabel: string;
   researchLabel: string;
   activeTab: "showcase" | "research";
   onChange: (tab: "showcase" | "research") => void;
   accentColor: string;
+  activeTextColor?: string;
 }) {
   const tabs = [
     { key: "showcase" as const, label: showcaseLabel },
@@ -369,7 +372,9 @@ function ProjectGalleryTabs({
                   transition={{ type: "spring", stiffness: 380, damping: 34 }}
                 />
               )}
-              <span className="relative z-10">{tab.label}</span>
+              <span className="relative z-10" style={isActive && activeTextColor ? { color: activeTextColor } : undefined}>
+                {tab.label}
+              </span>
             </button>
           );
         })}

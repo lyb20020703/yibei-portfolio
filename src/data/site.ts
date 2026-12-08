@@ -53,6 +53,8 @@ export type Project = {
   bannerLayout?: "full-image";
   galleryTabs?: {
     showcaseLabel: LocalizedText;
+    // Text color of the selected tab; defaults to black on the accent fill.
+    activeTextColor?: string;
     researchLabel: LocalizedText;
     researchItems: Array<{
       src: string;
@@ -258,6 +260,7 @@ export const projects: Project[] = [
     detailMode: "gallery-only",
     galleryTabs: {
       showcaseLabel: { zh: "Chat Agent 改版", en: "Chat Agent Redesign" },
+      activeTextColor: "#FFFFFF",
       researchLabel: { zh: "Model Hub 模型广场", en: "Model Hub" },
       researchItems: ["/assets/uiux/modelhub/cover/modelhub-card.jpg", ...modelhubPages(1, 2, 3, 4, 5, 6)].map((src) => ({ src }))
     },
