@@ -552,8 +552,8 @@ export const projects: Project[] = [
     title: { zh: "谁能成为亿万负喵", en: "Billionaire" },
     date: "",
     tags: {
-      zh: ["Unity", "肉鸽卡牌", "开发中"],
-      en: ["Unity", "Roguelike Deckbuilder", "In Development"]
+      zh: ["Unity", "肉鸽卡牌", "在线试玩"],
+      en: ["Unity", "Roguelike Deckbuilder", "Playable preview"]
     },
     excerpt: {
       zh: "一款 2D 肉鸽卡牌游戏 Demo。在七天内花光一亿元，通过商业街探索、卡牌战斗与构筑成长，挑战更高的负债评级。",
@@ -561,32 +561,26 @@ export const projects: Project[] = [
     },
     cover: { tone: "green", label: "Billionaire" },
     assets: withProjectMedia(projectAssets("games", "billionaire"), {
-      coverImage: "/assets/games/billionaire/cover/billionaire-card.jpg",
-      bannerImage: "/assets/games/billionaire/gallery/prize.png"
+      coverImage: "/assets/games/billionaire/sticker/menu.png",
+      bannerImage: "/assets/games/billionaire/sticker/menu.png"
     }),
     bannerLayout: "full-image",
-    theme: { background: "#050505", text: "#ffffff", underline: "#A8CFB9" },
+    theme: { background: "#fff9ef", text: "#000000", underline: "#ff591a" },
     gallery: [
-      { title: { zh: "游戏主视觉", en: "Game Key Visual" }, src: "/assets/games/billionaire/gallery/portfolio/key-visual.jpg" },
-      { title: { zh: "店铺界面", en: "Shop Interface" }, src: "/assets/games/billionaire/gallery/portfolio/shop.jpg" },
-      { title: { zh: "卡牌设计", en: "Card Design" }, src: "/assets/games/billionaire/gallery/portfolio/cards.jpg" }
+      { title: { zh: "商业街 · 停针决定路线", en: "Shopping street" }, src: "/assets/games/billionaire/sticker/map.png" },
+      { title: { zh: "珠宝店 · 预判大招与连携", en: "Jewelry shop · Timing combos" }, src: "/assets/games/billionaire/sticker/combo.png" },
+      { title: { zh: "每日改造 · 强化基础牌", en: "Daily upgrades" }, src: "/assets/games/billionaire/sticker/workshop.png" },
+      { title: { zh: "战后加成 · 三选一", en: "Post-battle perks" }, src: "/assets/games/billionaire/sticker/buff.png" },
+      { title: { zh: "结局图鉴 · 五种评级", en: "Five endings" }, src: "/assets/games/billionaire/sticker/album.png" }
     ],
     details: {
       intro: {
-        zh: "白泡泡获得一亿元奖金，却必须在七天内花光。当前为持续开发中的 Unity 2D 肉鸽卡牌 MVP。",
-        en: "Baipaopao wins one hundred million, but must spend it in seven days. A Unity 2D roguelike card MVP in active development."
+        zh: "白泡泡获得一亿元奖金，却必须在七天内花光。从奶茶店到火箭公司，消费力跨战斗保留。七天后，余额越低，评级越高。",
+        en: "Baipaopao wins one hundred million, but must spend it in seven days. Six stores, five endings. The lowest balance wins the best rating."
       },
       sections: [
         {
           title: { zh: "探索商业街", en: "Explore the Shopping Street" },
-          streetscape: [
-            { src: "/assets/games/billionaire/gallery/portfolio/tea-shop.png", label: { zh: "奶茶店", en: "Bubble tea shop" } },
-            { src: "/assets/games/billionaire/gallery/portfolio/map-shop.png", label: { zh: "珠宝店", en: "Jewelry shop" } },
-            { src: "/assets/games/billionaire/gallery/portfolio/lottery-shop.png", label: { zh: "彩票店", en: "Lottery shop" } },
-            { src: "/assets/games/billionaire/gallery/portfolio/car-shop.png", label: { zh: "豪车店", en: "Luxury car dealership" } },
-            { src: "/assets/games/billionaire/gallery/portfolio/yacht-shop.png", label: { zh: "游艇店", en: "Yacht shop" } },
-            { src: "/assets/games/billionaire/gallery/portfolio/rocket-shop.png", label: { zh: "火箭公司", en: "Rocket company" } }
-          ],
           flow: [
             { zh: "停止骰子转盘", en: "Stop the dice spinner" },
             { zh: "按点数移动", en: "Move by the result" },
@@ -597,11 +591,11 @@ export const projects: Project[] = [
         {
           title: { zh: "用卡牌完成消费", en: "Spend Through Card Battles" },
           flow: [
-            { zh: "拖入 3 个共用行动槽", en: "Fill three shared action slots" },
+            { zh: "先锁定关键牌，重抽其余手牌", en: "Reserve cards before redrawing" },
             { zh: "道具独立，依序结算", en: "Use a separate item slot and resolve in order" },
             { zh: "达成店铺消费目标", en: "Meet the shop spending target" }
           ],
-          body: { zh: "消费卡与消费力卡共用三个行动槽，道具卡拥有独立槽位。拖拽摆牌、依次结算，累计消费达到店铺目标即可获胜；消费力跨战斗保留，耗尽则失败。", en: "Spending and spending-power cards share three action slots, with a separate slot for items. Drag cards into place and resolve them in order to meet each shop's spending target. Spending power persists between battles; running out ends the run." }
+          body: { zh: "消费卡与消费力卡共用三个行动槽，道具卡拥有独立槽位。拖拽摆牌、依次结算，累计消费达到店铺目标即可获胜；消费力跨战斗保留，耗尽则失败。", en: "Spending and spending-power cards share three action slots, with a separate slot for items. Drag cards into place and resolve them in order to meet each shop's spending target. Spending power persists between battles; running out ends the battle." }
         },
         {
           title: { zh: "构筑成长与七天挑战", en: "Deckbuilding & the Seven-Day Challenge" },
@@ -610,7 +604,7 @@ export const projects: Project[] = [
             { zh: "选择增益，日终结算", en: "Choose buffs and settle each day" },
             { zh: "第七天：负债评级与结局", en: "Day seven: debt rating and ending" }
           ],
-          body: { zh: "用欠条购买新卡或删除基础牌，战斗胜利后选择永久 Buff。未使用的欠条在日终自动抵扣资产，七天后根据消费与负债解锁不同结局：花得越多、负债越深，最终评级越高。", en: "Use IOUs to buy cards or remove starter cards, and choose permanent buffs after victories. Unused IOUs offset assets at the end of each day. After seven days, spending and debt determine your ending: spend more and go deeper into debt for a higher rating." }
+          body: { zh: "用欠条买牌、删牌或每天改造一张基础牌，战斗胜利后选择永久 Buff。未使用的欠条在日终自动抵扣资产，七天后根据消费与负债解锁不同结局：花得越多、负债越深，最终评级越高。", en: "Use IOUs to buy, remove or upgrade cards, and choose permanent buffs after victories. Unused IOUs offset assets at the end of each day. After seven days, spending and debt determine your ending: spend more and go deeper into debt for a higher rating." }
         }
       ]
     }
