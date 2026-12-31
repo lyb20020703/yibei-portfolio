@@ -624,6 +624,19 @@ function ProjectPlayableDemoSection({
 }) {
   const { locale } = useLanguage();
 
+  if (url.startsWith("/")) {
+    return (
+      <section className="mb-14 text-center">
+        <a href={url} target="_blank" rel="noopener noreferrer" aria-label={title}
+          className="inline-flex items-center gap-3 rounded-full border-4 border-white bg-[#ffc51b] px-12 py-3 text-2xl font-black text-black shadow-[0_6px_0_#ff591a] transition-transform hover:-translate-y-1 active:translate-y-1">
+          <span aria-hidden="true" className="border-y-[9px] border-l-[14px] border-y-transparent border-l-black" />
+          {actionLabel}
+        </a>
+        <p className="mt-6 text-sm text-black/70">Unity WebGL · {note}</p>
+      </section>
+    );
+  }
+
   return (
     <section className="relative left-1/2 mt-20 w-screen -translate-x-1/2 px-3 sm:px-5 lg:px-8">
       <div className="mx-auto max-w-5xl">

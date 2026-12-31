@@ -549,6 +549,13 @@ export const projects: Project[] = [
     category: "games",
     section: "games",
     repository: "https://github.com/lyb20020703/Billionaire",
+    playableDemo: {
+      title: { zh: "试玩《谁能成为亿万负喵》", en: "Play Billionaire" },
+      subtitle: { zh: "陪白泡泡逛七天商业街，试试能不能花光一亿元。", en: "Seven days on the shopping street. Can you spend 100 million?" },
+      url: "/games/billionaire/index.html",
+      actionLabel: { zh: "进入游戏", en: "Play now" },
+      note: { zh: "首次加载约 111 MB，建议使用电脑和鼠标游玩。", en: "About 111 MB on first load. Best on desktop with a mouse." }
+    },
     title: { zh: "谁能成为亿万负喵", en: "Billionaire" },
     date: "",
     tags: {
