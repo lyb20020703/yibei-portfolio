@@ -552,8 +552,8 @@ export const projects: Project[] = [
     title: { zh: "谁能成为亿万负喵", en: "Billionaire" },
     date: "",
     tags: {
-      zh: ["Unity", "肉鸽卡牌", "在线试玩"],
-      en: ["Unity", "Roguelike Deckbuilder", "Playable preview"]
+      zh: ["Unity 6", "肉鸽卡牌", "七天挑战"],
+      en: ["Unity 6", "Roguelike Deckbuilder", "Seven-day challenge"]
     },
     excerpt: {
       zh: "一款 2D 肉鸽卡牌游戏 Demo。在七天内花光一亿元，通过商业街探索、卡牌战斗与构筑成长，挑战更高的负债评级。",

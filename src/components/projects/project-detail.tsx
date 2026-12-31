@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { JewelryDemo } from "./jewelry-demo";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import type { Project } from "@/data/site";
@@ -110,7 +109,6 @@ export function ProjectDetail({ project }: { project: Project }) {
           />
         )}
 
-        {project.slug === "billionaire" && <JewelryDemo zh={locale === "zh"} />}
         {project.playableDemo && shouldShowShowcase && (
           <ProjectPlayableDemoSection
             title={t(project.playableDemo.title)}
